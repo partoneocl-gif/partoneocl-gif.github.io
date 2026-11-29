@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lien Swap – recevoir un fichier</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#1E1450;--card:#2E2266;--line:#45379A;--fg:#F4F1FA;--sub:#C3BBEA;--vi:#9B8CFF;--or:#FB923C;--ok:#86EFAC;--err:#FCA5A5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);
+  background:radial-gradient(1200px 600px at 10% -10%,#3B2A8C 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#5A2A3A 0,transparent 55%),var(--bg);
+  display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:440px;text-align:center}
+.logo{font-size:48px;font-weight:800;letter-spacing:-1px;margin:0 0 6px}.logo .s{color:var(--vi)}.logo .p{color:var(--or)}
+.tag{color:var(--sub);margin:0 0 22px;font-size:15px}
+.card{background:rgba(46,34,102,.85);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.file{display:flex;gap:14px;align-items:center}
+.ico{flex:none;width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--vi),var(--or));display:flex;align-items:center;justify-content:center;font-size:26px}
+.name{font-weight:700;font-size:16px;word-break:break-word}
+.size{color:var(--sub);font-size:13px;margin-top:2px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:20px 0 8px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vi),#FFD7B0,var(--or));background-size:200% 100%;animation:shine 1.4s linear infinite;transition:width .3s}
+@keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
+.row{display:flex;justify-content:space-between;color:var(--sub);font-size:13px}
+.status{margin-top:14px;font-size:14px;color:var(--sub);min-height:20px}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+button{width:100%;margin-top:18px;height:52px;border:0;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,#7C6BF5,#F97316)}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);height:46px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips span{background:rgba(255,255,255,.08);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--fg)}
+.foot{margin-top:22px;font-size:12px;color:var(--sub)}
+.foot a{color:var(--or)}
+.hide{display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--sub);border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+  <p class="logo"><span class="s">S</span>wa<span class="p">p</span></p>
+  <p class="tag">Quelqu’un t’envoie un fichier en direct.</p>
+
+  <div class="card">
+    <div class="file">
+      <div class="ico" id="ico">📦</div>
+      <div>
+        <div class="name" id="name">Connexion au téléphone…</div>
+        <div class="size" id="size"><span class="spin"></span>Patiente quelques secondes</div>
+      </div>
+    </div>
+    <div id="prog" class="hide">
+      <div class="bar"><i id="fill"></i></div>
+      <div class="row"><span id="pct">0 %</span><span id="speed"></span></div>
+    </div>
+    <div class="status" id="status"></div>
+    <button id="go" class="hide">Télécharger</button>
+    <button id="stop" class="ghost hide">Annuler</button>
+  </div>
+
+  <div class="chips"><span>⚡ Direct, sans serveur</span><span>🔒 Chiffré</span><span>∞ Sans limite de taille</span></div>
+  <p class="foot">Le fichier vient directement du téléphone de l’envoyeur : il doit garder Swap ouvert.<br>
+  Garde cette page ouverte jusqu’à la fin.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(() => {
+  const SUPABASE_URL = 'https://hgetvxjfougiwfrhvfws.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_l-A_Mu8IFaXVItNYHSeVkw_dSesRZ9O';
+  const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+  const $ = (id) => document.getElementById(id);
+  const token = (location.hash || '').slice(1).replace(/[^A-Za-z0-9]/g, '');
+
+  const fmt = (b) => {
+    if (b >= 1 << 30) return (b / (1 << 30)).toFixed(2).replace('.', ',') + ' Go';
+    if (b >= 1 << 20) return (b / (1 << 20)).toFixed(1).replace('.', ',') + ' Mo';
+    if (b >= 1 << 10) return Math.round(b / 1024) + ' Ko';
+    return b + ' o';
+  };
+  const iconOf = (n) => {
+    const e = (n.split('.').pop() || '').toLowerCase();
+    if (/^(jpe?g|png|gif|webp|heic|bmp)$/.test(e)) return '🖼️';
+    if (/^(mp4|mkv|mov|avi|webm|3gp)$/.test(e)) return '🎬';
+    if (/^(mp3|wav|flac|m4a|ogg|aac|opus)$/.test(e)) return '🎵';
+    if (/^(apk|xapk|apks)$/.test(e)) return '🤖';
+    if (/^(zip|rar|7z|tar|gz|xz)$/.test(e)) return '🗜️';
+    if (e === 'pdf') return '📕';
+    if (/^(iso|img|bin)$/.test(e)) return '💿';
+    return '📄';
+  };
+  const status = (t, cls) => { const s = $('status'); s.textContent = t; s.className = 'status' + (cls ? ' ' + cls : ''); };
+
+  if (!token || !window.supabase) {
+    $('name').textContent = 'Lien invalide';
+    $('size').textContent = 'Demande un nouveau lien à l’envoyeur.';
+    return;
+  }
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+  const ch = sb.channel('swaplink-' + token, { config: { broadcast: { self: false } } });
+  const send = (d) => ch.send({ type: 'broadcast', event: 'signal', payload: { ...d, from: 'web' } });
+
+  let meta = null, id = null, pc = null, dc = null, sink = null;
+  let remoteSet = false, pending = [], received = 0, lastAck = 0, chain = Promise.resolve();
+  let finished = false, t0 = 0, rateT = 0, rateB = 0;
+
+  ch.on('broadcast', { event: 'signal' }, ({ payload }) => onSignal(payload || {}));
+  ch.subscribe((s) => {
+    if (s === 'SUBSCRIBED') {
+      send({ t: 'hello' });
+      const iv = setInterval(() => { if (meta) clearInterval(iv); else send({ t: 'hello' }); }, 3000);
+      setTimeout(() => {
+        if (!meta) {
+          $('name').textContent = 'Téléphone injoignable';
+          $('size').textContent = 'L’envoyeur doit ouvrir Swap. On réessaie tout seul…';
+        }
+      }, 9000);
+    }
+  });
+
+  async function onSignal(m) {
+    if (m.from !== 'phone') return;
+    if (m.t === 'meta' && !meta) {
+      meta = { name: String(m.name || 'fichier'), size: Number(m.size) || 0 };
+      document.title = meta.name + ' – Lien Swap';
+      $('ico').textContent = iconOf(meta.name);
+      $('name').textContent = meta.name;
+      $('size').textContent = fmt(meta.size);
+      $('go').classList.remove('hide');
+      return;
+    }
+    if (!id || m.id !== id) return;
+    if (m.t === 'offer') {
+      await pc.setRemoteDescription({ type: m.type, sdp: m.sdp });
+      remoteSet = true;
+      for (const c of pending) await pc.addIceCandidate(c).catch(() => {});
+      pending = [];
+      const ans = await pc.createAnswer();
+      await pc.setLocalDescription(ans);
+      send({ t: 'answer', id, sdp: ans.sdp, type: ans.type });
+    } else if (m.t === 'ice') {
+      const c = new RTCIceCandidate({ candidate: m.c, sdpMid: m.m, sdpMLineIndex: m.i });
+      if (remoteSet) pc.addIceCandidate(c).catch(() => {}); else pending.push(c);
+    } else if (m.t === 'cancel') {
+      fail('L’envoyeur a arrêté le transfert.');
+    }
+  }
+
+  // ---- Où écrire le fichier : choix du dossier (ordinateur), flux direct, ou mémoire.
+  async function openSink(name, size) {
+    if (window.showSaveFilePicker && !/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: name });
+        const w = await h.createWritable();
+        return { write: (u8) => w.write(u8), close: () => w.close(), abort: () => w.abort() };
+      } catch (e) {
+        if (e && e.name === 'AbortError') return null;
+      }
+    }
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      try {
+        const reg = await navigator.serviceWorker.register('sw.js');
+        await navigator.serviceWorker.ready;
+        const sw = reg.active || navigator.serviceWorker.controller;
+        if (sw) {
+          const mc = new MessageChannel();
+          const dlId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+          await new Promise((ok, ko) => {
+            mc.port1.onmessage = (e) => {
+              if (e.data && e.data.type === 'ready') ok();
+              if (e.data && e.data.type === 'cancel') fail('Téléchargement annulé.');
+            };
+            sw.postMessage({ type: 'swap-stream', id: dlId, name, size }, [mc.port2]);
+            setTimeout(() => ko(new Error('sw')), 4000);
+          });
+          const fr = document.createElement('iframe');
+          fr.hidden = true;
+          fr.src = 'swap-dl/' + dlId;
+          document.body.appendChild(fr);
+          const ping = setInterval(() => sw.postMessage({ type: 'ping' }), 10000);
+          return {
+            write: (u8) => { const b = u8.slice().buffer; mc.port1.postMessage({ type: 'chunk', buf: b }, [b]); },
+            close: () => { clearInterval(ping); mc.port1.postMessage({ type: 'end' }); },
+            abort: () => { clearInterval(ping); mc.port1.postMessage({ type: 'abort' }); },
+          };
+        }
+      } catch (e) { /* on passe au plan C */ }
+    }
+    if (size > 1.5 * (1 << 30) && !confirm('Ce navigateur va garder le fichier en mémoire jusqu’à la fin (' + fmt(size) + '). Continuer ?')) return null;
+    const parts = [];
+    return {
+      write: (u8) => { parts.push(u8.slice()); },
+      close: () => {
+        const url = URL.createObjectURL(new Blob(parts));
+        const a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      },
+      abort: () => { parts.length = 0; },
+    };
+  }
+
+  $('go').onclick = async () => {
+    if (!meta) return;
+    $('go').disabled = true;
+    sink = await openSink(meta.name, meta.size);
+    if (!sink) { $('go').disabled = false; return; }
+    $('go').classList.add('hide');
+    $('stop').classList.remove('hide');
+    $('prog').classList.remove('hide');
+    status('Connexion directe au téléphone…');
+    id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    pc = new RTCPeerConnection({ iceServers: ICE });
+    pc.onicecandidate = (e) => {
+      if (e.candidate) send({ t: 'ice', id, c: e.candidate.candidate, m: e.candidate.sdpMid, i: e.candidate.sdpMLineIndex });
+    };
+    pc.onconnectionstatechange = () => {
+      if (pc && pc.connectionState === 'failed' && !finished) {
+        fail('Connexion directe impossible sur ce réseau. Essaie en Wi-Fi ou sur un autre réseau.');
+      }
+    };
+    pc.ondatachannel = (e) => {
+      dc = e.channel;
+      dc.binaryType = 'arraybuffer';
+      dc.onmessage = (ev) => { chain = chain.then(() => onData(ev.data)).catch((er) => fail('Erreur : ' + er)); };
+    };
+    send({ t: 'acc', id, offset: 0 });
+  };
+
+  $('stop').onclick = () => {
+    if (id) send({ t: 'cancel', id });
+    fail('Téléchargement annulé.');
+  };
+
+  async function onData(d) {
+    if (finished) return;
+    if (typeof d === 'string') {
+      if (d === 'done') {
+        await sink.close();
+        if (dc && dc.readyState === 'open') dc.send('ack:' + received);
+        done();
+      } else if (d === 'pause') {
+        status('En pause (par l’envoyeur)');
+      } else if (d === 'play') {
+        status('Transfert direct en cours');
+      } else if (d[0] === '{') {
+        t0 = rateT = performance.now();
+        status('Transfert direct en cours');
+      }
+      return;
+    }
+    const u8 = new Uint8Array(d);
+    await sink.write(u8);
+    received += u8.length;
+    if (received - lastAck >= 1048576 || received >= meta.size) {
+      lastAck = received;
+      if (dc && dc.readyState === 'open') dc.send('ack:' + received);
+      draw();
+    }
+  }
+
+  function draw() {
+    const pct = meta.size ? Math.floor(received * 100 / meta.size) : 0;
+    $('fill').style.width = Math.max(2, pct) + '%';
+    $('pct').textContent = pct + ' % · ' + fmt(received) + ' sur ' + fmt(meta.size);
+    const now = performance.now();
+    if (now - rateT >= 1000) {
+      const sp = (received - rateB) * 1000 / (now - rateT);
+      rateT = now; rateB = received;
+      const left = sp > 0 ? (meta.size - received) / sp : 0;
+      const eta = left <= 0 ? '' : left < 60 ? ' · ' + Math.ceil(left) + ' s' : left < 3600 ? ' · ' + Math.ceil(left / 60) + ' min' : ' · ' + (left / 3600).toFixed(1).replace('.', ',') + ' h';
+      $('speed').textContent = fmt(Math.round(sp)) + '/s' + eta;
+    }
+  }
+
+  function done() {
+    finished = true;
+    $('fill').style.width = '100%';
+    $('fill').style.animation = 'none';
+    $('pct').textContent = '100 % · ' + fmt(meta.size);
+    $('speed').textContent = '';
+    $('stop').classList.add('hide');
+    status('Fichier reçu ✓ Il est dans tes téléchargements.', 'ok');
+    cleanup();
+  }
+
+  function fail(why) {
+    if (finished) return;
+    finished = true;
+    try { sink && sink.abort && sink.abort(); } catch (e) {}
+    $('stop').classList.add('hide');
+    $('fill').style.animation = 'none';
+    status(why, 'err');
+    cleanup();
+  }
+
+  function cleanup() {
+    setTimeout(() => { try { dc && dc.close(); pc && pc.close(); } catch (e) {} }, 1500);
+  }
+})();
+</script>
+</body>
+</html>
