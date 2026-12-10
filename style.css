@@ -13,12 +13,12 @@ a{color:var(--mint);text-underline-offset:3px}
 .word{font-weight:800;font-size:22px;letter-spacing:-.5px;color:#F4F6FF}
 .top nav{margin-left:auto;display:flex;gap:6px}
 .pill{font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--fg);text-decoration:none;white-space:nowrap}
-.pill.on{background:var(--holo);color:#000;font-weight:700;border-color:transparent}
+.pill.on{background:var(--holo) border-box;background-origin:border-box;color:#000;font-weight:700;border-color:transparent}
 main{max-width:880px;margin:auto;padding:36px 20px 80px}
 .hero h1{font-size:clamp(32px,7vw,48px);line-height:1.1;margin:0 0 10px;letter-spacing:-1px}
 .hero h1 span{background:linear-gradient(90deg,#5DFFC0,#9DB8FF,#B79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-.tag{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--glass)}
+.tag{background-origin:border-box;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--glass)}
 .lead{color:var(--sub);font-size:17px;margin:0}
 .sum{margin:28px 0;padding:20px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
 .sum h2{margin:0 0 10px;font-size:17px}
