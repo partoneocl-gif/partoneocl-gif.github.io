@@ -28,6 +28,7 @@
 <li>Nous collectons <b>le minimum</b> pour faire marcher Swap : ton compte, tes messages, tes serveurs.</li>
 <li>Tes <b>fichiers</b> vont directement de téléphone à téléphone : <b>nous ne les stockons pas</b>.</li>
 <li>Tes <b>appels ne sont pas enregistrés</b>.</li>
+<li>Tu peux <b>masquer ton adresse IP</b> à ton correspondant : Profil → Masquer mon adresse IP.</li>
 <li><b>Aucune publicité</b>, aucune revente de données.</li>
 <li>Tu peux <b>tout supprimer</b> en un geste : Profil → Supprimer mon compte.</li>
 </ul>
@@ -76,11 +77,12 @@
 
 <section id="fichiers"><h2><span class="n">3</span>Fichiers et transferts</h2>
 <p>Les fichiers sont transférés <b>directement d'un téléphone à l'autre</b> par une connexion chiffrée (WebRTC). Quand une connexion directe est impossible, ils passent par notre <b>relais technique</b>, toujours chiffrés et sans y être conservés. Seule une mention du type « nom du fichier · taille » apparaît dans la discussion.</p>
-<div class="box"><b>Ton adresse IP est visible par ton correspondant.</b> Pour se connecter directement, les deux appareils échangent leur adresse IP, comme dans tout système pair-à-pair. La personne avec qui tu échanges un fichier, ou qui ouvre ton Lien Swap, peut donc la voir. Swap ne la conserve pas.</div>
+<div class="box"><b>Par défaut, ton adresse IP est visible par ton correspondant.</b> Pour se connecter directement, les deux appareils échangent leur adresse IP, comme dans tout système pair-à-pair. La personne avec qui tu échanges un fichier, ou qui ouvre ton Lien Swap, peut donc la voir. Swap ne la conserve pas.</div>
+<div class="box ok"><b>Tu peux masquer ton adresse IP.</b> Active <b>Profil → Réglages → Masquer mon adresse IP</b>. Tes transferts, tes Liens Swap, tes appels et les salons vocaux passent alors uniquement par notre relais : ton correspondant ne voit plus ton adresse IP publique, seulement celle du relais. Les transferts sont un peu plus lents. Seul le relais voit ton adresse, le temps de la connexion, et ne la conserve pas. Si le relais est indisponible, rien n'est envoyé plutôt que de révéler ton adresse.</div>
 </section>
 
 <section id="appels"><h2><span class="n">4</span>Appels</h2>
-<p>Les appels vocaux passent directement entre les appareils, ou par notre relais si nécessaire. Ils sont chiffrés et <b>jamais enregistrés</b>. Pour lancer un appel, Swap envoie un signal à ton correspondant (identifiant de l'appel, ton pseudo, ta couleur et ta photo) ainsi qu'une notification.</p>
+<p>Les appels vocaux passent directement entre les appareils, ou par notre relais si nécessaire. Ils sont chiffrés et <b>jamais enregistrés</b>. Avec l'option <b>Masquer mon adresse IP</b>, ils passent toujours par le relais et ton correspondant ne voit pas ton adresse IP. Pour lancer un appel, Swap envoie un signal à ton correspondant (identifiant de l'appel, ton pseudo, ta couleur et ta photo) ainsi qu'une notification.</p>
 </section>
 
 <section id="contacts"><h2><span class="n">5</span>Contacts du téléphone</h2>
