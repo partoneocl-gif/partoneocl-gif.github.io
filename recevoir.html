@@ -5,84 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lien Swap – recevoir un fichier</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080F">
 <style>
-:root{--ink:#07080F;--line:rgba(255,255,255,.12);--fg:#EEF0FF;--sub:#A9AECB;--mint:#5DFFC0;--ok:#5DFFC0;--err:#FF8FA6;--holo:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF)}
+:root{--ink:#07080F;--a:#39FF14;--b:#5DFFC0;--c:#8C5AFF;--fg:#EEF0FF;--sub:#8C90AA;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--ok:#5DFFC0;--err:#FF6B7A}
 *{box-sizing:border-box}
+html{background:var(--ink)}
 body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);
-  background:radial-gradient(700px 700px at 105% -10%,rgba(57,255,20,.20),transparent 60%),radial-gradient(800px 800px at -15% 110%,rgba(140,90,255,.26),transparent 60%),var(--ink);
-  display:flex;align-items:center;justify-content:center;padding:24px}
+  display:flex;align-items:center;justify-content:center;padding:24px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(75vmax 75vmax at 100% 0%,rgba(57,255,20,.30),transparent 60%),radial-gradient(80vmax 80vmax at 2% 62%,rgba(140,90,255,.38),transparent 60%),radial-gradient(55vmax 55vmax at 78% 98%,rgba(93,255,192,.22),transparent 60%)}
 main{width:100%;max-width:440px;text-align:center}
-.brand{display:inline-flex;align-items:center;gap:12px;margin:0 0 8px;text-decoration:none}
-.brand svg{width:52px;height:52px;border-radius:15px;box-shadow:0 12px 40px rgba(93,255,192,.25)}
-.logo{font-size:40px;font-weight:800;letter-spacing:-1px;margin:0;color:#F4F6FF}
+.brand{display:inline-flex;align-items:center;gap:12px;margin:0 0 10px}
+.brand img{width:46px;height:46px;border-radius:11px}
+.brand b{font-size:38px;font-weight:800;letter-spacing:-.6px;color:#F4F6FF}
 .tag{color:var(--sub);margin:0 0 22px;font-size:15px}
-.card{background:rgba(255,255,255,.05);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;padding:22px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:start;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .file{display:flex;gap:14px;align-items:center}
-.ico{flex:none;width:54px;height:54px;border-radius:16px;background:var(--holo);display:flex;align-items:center;justify-content:center;font-size:26px}
+.ico{flex:none;width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b),var(--c));display:flex;align-items:center;justify-content:center;font-size:26px}
 .name{font-weight:700;font-size:16px;word-break:break-word}
 .size{color:var(--sub);font-size:13px;margin-top:2px}
 .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin:20px 0 8px}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#39FF14,#5DFFC0,#8C5AFF,#5DFFC0,#39FF14);background-size:200% 100%;animation:shine 1.4s linear infinite;transition:width .3s}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--b),var(--a));background-size:200% 100%;animation:shine 1.6s linear infinite;transition:width .3s;box-shadow:0 0 12px rgba(93,255,192,.5)}
 @keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
 .row{display:flex;justify-content:space-between;color:var(--sub);font-size:13px}
 .status{margin-top:14px;font-size:14px;color:var(--sub);min-height:20px}
 .status.ok{color:var(--ok)}.status.err{color:var(--err)}
-button{width:100%;margin-top:18px;height:54px;border:0;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;color:#000;
-  background:var(--holo);box-shadow:0 10px 36px rgba(93,255,192,.25)}
+button{width:100%;margin-top:18px;height:52px;border:0;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;color:#04140C;
+  background:linear-gradient(135deg,var(--a),var(--b),var(--c));box-shadow:0 8px 24px rgba(57,255,20,.18)}
 button:disabled{opacity:.5;cursor:default}
-button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--fg);height:46px;font-weight:600;box-shadow:none}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);height:46px;font-weight:600;box-shadow:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
 .chips span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--fg)}
 .foot{margin-top:22px;font-size:12px;color:var(--sub)}
-.foot a{color:var(--mint)}
+.foot a{color:var(--b)}
 .hide{display:none}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--mint);border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-right:6px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--b);border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:-2px;margin-inline-end:6px}
 @keyframes r{to{transform:rotate(360deg)}}
 </style>
-<meta name="theme-color" content="#07080F">
 </head>
 <body>
 <main>
-  <a class="brand" href="index.html" aria-label="Swap"><svg width="52" height="52" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg><p class="logo">Swap</p></a>
-  <p class="tag">Quelqu’un t’envoie un fichier en direct.</p>
+  <p class="brand"><img alt="" src="data:image/webp;base64,UklGRnwMAABXRUJQVlA4WAoAAAAQAAAAfwAAfwAAQUxQSIECAAABkB3Ztuo4+75zNf+MzkE5TKkmC/NgAmaKgZSGIYCZHMzMzL+qc8/ZBmHVO2aIiAnA4CkDyM2V9tbdD4W1WD7c3WqvNDOAnDDyJECjdfpyh7XbuXy61QAkjUiA2YPXSNKKudeFuxUjyWsHZwEZRVVh4tRL0tWcteumTr48NYGqGpoAex6RaqxtU/LRHkCGlLHjPKnOWnclz+9AHopg+QmLsfat8MkyZAgZm4XKEJVlE3kgwRGaMUgzHoEMkHGY6gzTlYeR+8pYpzoDdeU6ch+ClhVnqF6sBelRpfnnNAZrfD6fqm6CS1SGq7wE6SLYSWXAyp0QAKkaf+YWkfmz8SoBgpNUhqw8CUFK02/cYjJ/M51SxgEWBl14ADmN3XKLyvzWWMISjWEbl4DT1LiUp9G4QovLeKXR7DD0TnOFFplxpc0SWWF7mxaZcfsuPTLn3Y8M/mOJrvC////7/xfAEl35GN3Hu/TInHe3aZEZt9sskRW2V2iRGVeaHYbeaTau0OIyXmngNDUu5WlgiRaXcQlp7JZbVOa3xlLGAZaoCg8gpzT9xi0m8zfTKUFwkhqT8iQESNX4M7eIzJ+NVwmAYCc1IuVOCL4WXKLGo7wEQdcqzT+nRWN8Pp+qbhC0rHgsXqwFQe+MdapH4sp1ZPSbcZjqcbjyMDL6FxyhWRRmPALBoBmbhRqDsmwiY3DB8hMWqz8rfLIMwTAzdpwn1evNlTy/AxnDFWDPI1KtvkzJR3sAwbCrChOnXpKu5vXjpk6+PDWBqsIIBZg9eI0krZh7XbhbMZK8dnAWEIw2CdBonb7cYe12Lp9uNQBJGHnKAHJzpb1190Oph/Lh7lZ7pZkB5ITBAQBWUDgg1AkAAJA0AJ0BKoAAgAA+MRaJQqIhIRbLjMAgAwSxAFWh0MOX5/8mfyZ+V6uf5H8h/jr016YeSn3L9t7zAP1J/ynWp8wH67ft5713oI/XH2AP5X/b+sa/bH2CP4x/c/S//6vudftl+0/wHfrF/zOsA4Bj8M+2b+MPQt0V7DX1r+zfkZ+SnObtMf3XfcMd/6nwWJD7+/fmPzH30b1BP5P/M/8l/Zfy3+LL/K/vHn0+gP+V/dfgL/lH84/z/9t/vX7M/Mz68fRA/VULIHjbRaKLHfE6YUqzC7NYwe2b8is9etJmsQBEuWCiId//+bMV2ftEaAcEpgFyCgcHIVPkzeWsBlbx15rBOY+9RJ0MKC7EJundywIht3Yq5bxnCQeooaQIkWEhT64EixZ/BrHPMwKXVfPORssoWlFO56pUYttp0l8yKil1ruA5c8jegu/6rE5/h40BAldo9B/q4w9vyKWnmZlB4b14vWkURVOB1k+HklWKNarKXM3HmuAq/GUcvwZ3bJezp/geAtLctcsHYaR4JJHYtWFx+c7gCAhVzBh9+VlA5j///R97FU1fDXrXtYDiAAD+9vcsKdxe3g+UCKEnwx5gX0X6BdFF1SN32Xs+uALEN0VSbuo3aZCbf2EPU6sF6TlG+3Rcauo1RQzsV4sOmAlt7CIoEm8AOw/ZriFX4P6IkWbQTcsDsXzueo6pa2080ZF9UMi5TqDnARl823/rfj6u8+UP2YSrKnj8f3naiQmz4eWdVBXlYtv4pQ/QW0uNyByJRK05disvdfPCWxFxe/d/seQjrxcgh1FV6q13uT0EhChgU3u0qME6Opbx5N27f6/4HnzYfEUvr8bqtGcr1i+s19xpi63lPKO4HkORehwLQSzkxKzH/j0L8BVH93pB9MIdAjQ5ZDtEK4TGxVW0MXTtK1hu62W2LkkzwO4TBRaWCyHQkGYNT6sSPLFxiQmhhd22P6ejDGX/i+RnBfFrvoO+YpHdIKzBH0BcSQy83adyWlv7SYz7xqjP6mS4NGjrZC1QwJWc4ISS+nP064JK6fSYRAMvLaiUl2sy+T7FV5NOSftdXGo3NTWPlPY49uzZpyqPAtaSAUtNgRi44WZ0tzuM2BqiW3m2EBv0tNSq1rPINYWpnYErPZGWjhFzqHTHTkZ7iBlqNFRO+upBQq+6+Px4zHXXuUq3lblGzXX+QV9AebPGDJWCIFPtbEpa+xkNtKI8hcEkT0Kt7w81J+jHLlmE5H8oemWwclpMBLlF34C15NsiZkQKhhURtlih1MranbKGdVXM3eO+4ywchsTEXPtNfuAOBf8oCTyLytJYbz+wx4DmM58Nf7I3uaXzsdI6NRZkpWvcoMHQDElBKaHJjz/Gub+u2BQ1G2Y8b+DxBq7tkQ3qty0lrqFtsgpF6hmLXcuspSA+5cYkyeEIXV436bY+GAiQ0eRFm29ArSuNZ23wR2RUdN9URozZiJHoK02kZtrg4TSk+fVG7Qc4+5YGO0KLHpRugyGzt/mhL5tEO6GEZJH6jE7OwhpV7yV/L+aDFrAJDDYISU8ksy4y9fVMGA1RhlGgkZM2Uxn5Qx2IrJzG5TpLfJfO33u4l6r4F8WF+NA1fziMn5rEgBv4VrvswewZEn60h+Kpz9d6dbqJFFwVYh1iLuCsxwcxpC1D0TwsHKqkUY7/49HVuMm1ZfCiU/EiqVgLAGrA/N2WVL/F2W0DLH9NG9F5jL5CC4Z9X/kQcPpTuz4l+wo/9GvQO4bQaj//fqWZf/wkMzCqxv68AExKMadpdyA+TIU4Wi8OCkqsE4d7A1De8boy9B10XJoltpxX27wBv7P7oFSI5W8dWO51D+1dw0ZMb0Ya2Q2i9/Iv5vEMiSNunTIvxcKkTZZO1O6Ob/0d52ftT+iSrmpQgCWyVMsP1rsstl8vJGUifyzkz4iitdmVzixdmoFwqC/U68B/gRsCQ7eooM63uKgn7jcx8gAZOncjVDKxfFrz2o0uEs8vXim6V4vD7WHfHVpD2DdaIGEkwf9eBf2scUqPQqi6UtBXW1Z2yZwt2Hl03aA0w++LP8s/INSlh4Gve8YrfSyOpsxTgMq3PRJifg5MH+Abux3oAPydo5D/xKhuL8YMU+jIFxiTNNYkP1zCFpSNti9EoX8NIKwHi+ZhTnSw9631+7Z/CX+U1Pvvt4rFauHJrpxO+Be9S+TORvpTybQfhdgvV8ZXrBM4mJN3gttj3qxgmrlrV/i5JlvLwnDv5TWOY38rBcRaWxYWQ2NYKx8ECc1N5p4s5XtXCmZz0HqbLCWuJI64d8g9fXI55tMAkn4D79zpx9rejv0NVrTNnSp0iUdJUXlswVevYzrSoKvfo4AqltJPiE6+4ykb59u+tJ5mg4d39yYvrb3SbzO/3I3vdmBc8gV3UgluhwGIXw0bvi+YzxDifDU5RXzQB1p5lw2kk1MQU4CfhJgh/XgW1tZ9OTVsENvWgWqlZJnf073PGJMX3kVAEUdI47QqEuuw+R2d/h5R722BWVTeZb58Zye0blma3xFUD6ktpIXelHUe8nQh1yJ2N3GPTCvBBvVb04ujoLNaVcves7b6LGl+zTB9VulrQy/Q0YhrAKX84d4doONtlxGd7WhbDNX3eAftxM5JvngIbw953/e3mZ6RpKmnm2kPMJZKRXGmSHCzty3zE5wQ6QL7/PpPNfWlHvbaAK46m8HF/wdbqSxCLrHfgzUudd6TyEbJM+0maRbGbbP10BxnYyhYsqrAvLTxRsSoww+OYCdqNva39ELwy+h3lj0BqbrJbyft1eM2/H7k+Jjx0KBEILAX5r4A6dN/6uhviFaNebuIKQJRj/5s0ZtuL6OC/CSeShvmfQm51crPuKUj6fZ2u1uaMNevgAoSAeLHgdRIx+w9gs6VnEvxawgB5mO2SiDNX8zSsIBnrP4O9PG5AQxuBmmtXH/siJMnr+7uv4KGBw90Gcfy2wuhzqqwGfrX80tpMbefgTYP2Dpa8MLgYCYoAwk12O12g+TjMGAo2yO+htjumG1norTIH1qWwtvc+rt4GsOLdvP9ZJWYKn7JnDKu6rir3LvHkkl9j82S+P2PCn8+yEBaTzq6ygnBwqMv2zlD7CB6lJOc3v8NH2jyNcDRsxdlnJox01uQ441w0ctZEVESaZTWzEvVhxjg3RSREjQifbmyW/Wqlxi8fiq2fOPuf7/9i2FlPsywQyoPQQgVkFPqA4h+/5fbItEYt1Me2Kzskoo2+JSe6FDxd99Efk8gpQwGWeJT/iBUd+zTJWiN7FJrzMWoKDWVXAupgEutM7NPIi+VNR8WsLqKT/wxM6+GfS71eDv7FjHz8boo4edog8cWo8t15M8cKV8+2TbAeVLJbMV2AAAA"><b>Swap</b></p>
+  <p class="tag" data-t="tag">Quelqu’un t’envoie un fichier en direct.</p>
 
   <div class="card">
     <div class="file">
       <div class="ico" id="ico">📦</div>
       <div>
-        <div class="name" id="name">Connexion au téléphone…</div>
-        <div class="size" id="size"><span class="spin"></span>Patiente quelques secondes</div>
+        <div class="name" id="name" data-t="connecting">Connexion au téléphone…</div>
+        <div class="size" id="size"><span class="spin"></span><span data-t="wait">Patiente quelques secondes</span></div>
       </div>
     </div>
     <div id="prog" class="hide">
       <div class="bar"><i id="fill"></i></div>
-      <div class="row"><span id="pct">0 %</span><span id="speed"></span></div>
+      <div class="row"><span id="pct"></span><span id="speed"></span></div>
     </div>
     <div class="status" id="status"></div>
-    <button id="go" class="hide">Télécharger</button>
-    <button id="stop" class="ghost hide">Annuler</button>
+    <button id="go" class="hide" data-t="download">Télécharger</button>
+    <button id="stop" class="ghost hide" data-t="cancel">Annuler</button>
   </div>
 
-  <div class="chips"><span>⚡ Direct, sans serveur</span><span>🔒 Chiffré</span><span>∞ Sans limite de taille</span></div>
-  <p class="foot">Le fichier vient directement du téléphone de l’envoyeur : il doit garder Swap ouvert.<br>
-  Garde cette page ouverte jusqu’à la fin.<br><br>
-  <a href="index.html">Découvrir Swap</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  <div class="chips"><span data-t="chip1">⚡ Direct, sans serveur</span><span data-t="chip2">🔒 Chiffré</span><span data-t="chip3">∞ Sans limite de taille</span></div>
+  <p class="foot"><span data-t="foot1">Le fichier vient directement du téléphone de l’envoyeur : il doit garder Swap ouvert.</span><br>
+  <span data-t="foot2">Garde cette page ouverte jusqu’à la fin.</span></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
+const I18N={"fr":{"title":"Lien Swap – recevoir un fichier","tag":"Quelqu’un t’envoie un fichier en direct.","connecting":"Connexion au téléphone…","wait":"Patiente quelques secondes","download":"Télécharger","cancel":"Annuler","chip1":"⚡ Direct, sans serveur","chip2":"🔒 Chiffré","chip3":"∞ Sans limite de taille","foot1":"Le fichier vient directement du téléphone de l’envoyeur : il doit garder Swap ouvert.","foot2":"Garde cette page ouverte jusqu’à la fin.","invalid":"Lien invalide","askNew":"Demande un nouveau lien à l’envoyeur.","unreachable":"Téléphone injoignable","openSwap":"L’envoyeur doit ouvrir Swap. On réessaie tout seul…","stopped":"L’envoyeur a arrêté le transfert.","cancelled":"Téléchargement annulé.","memConfirm":"Ce navigateur va garder le fichier en mémoire jusqu’à la fin ({size}). Continuer ?","directConn":"Connexion directe au téléphone…","directFail":"Connexion directe impossible sur ce réseau. Essaie en Wi-Fi ou sur un autre réseau.","error":"Erreur : {e}","paused":"En pause (par l’envoyeur)","inProgress":"Transfert direct en cours","pctOf":"{pct} % · {a} sur {b}","received":"Fichier reçu ✓ Il est dans tes téléchargements.","file":"fichier"},"en":{"title":"Swap Link – receive a file","tag":"Someone is sending you a file directly.","connecting":"Connecting to the phone…","wait":"Hang on a few seconds","download":"Download","cancel":"Cancel","chip1":"⚡ Direct, no server","chip2":"🔒 Encrypted","chip3":"∞ No size limit","foot1":"The file comes straight from the sender’s phone: they need to keep Swap open.","foot2":"Keep this page open until it’s done.","invalid":"Invalid link","askNew":"Ask the sender for a new link.","unreachable":"Phone unreachable","openSwap":"The sender needs to open Swap. Retrying automatically…","stopped":"The sender stopped the transfer.","cancelled":"Download canceled.","memConfirm":"This browser will keep the file in memory until the end ({size}). Continue?","directConn":"Connecting directly to the phone…","directFail":"Direct connection isn’t possible on this network. Try Wi-Fi or another network.","error":"Error: {e}","paused":"Paused (by the sender)","inProgress":"Direct transfer in progress","pctOf":"{pct}% · {a} of {b}","received":"File received ✓ It’s in your downloads.","file":"file"},"es_419":{"title":"Enlace Swap – recibir un archivo","tag":"Alguien te está enviando un archivo en directo.","connecting":"Conectando con el teléfono…","wait":"Espera unos segundos","download":"Descargar","cancel":"Cancelar","chip1":"⚡ Directo, sin servidor","chip2":"🔒 Cifrado","chip3":"∞ Sin límite de tamaño","foot1":"El archivo viene directo del teléfono de quien lo envía: debe mantener Swap abierto.","foot2":"Mantén esta página abierta hasta el final.","invalid":"Enlace no válido","askNew":"Pide un enlace nuevo a quien te lo envió.","unreachable":"Teléfono inaccesible","openSwap":"Quien lo envía debe abrir Swap. Reintentando automáticamente…","stopped":"Quien lo envía detuvo la transferencia.","cancelled":"Descarga cancelada.","memConfirm":"Este navegador guardará el archivo en memoria hasta el final ({size}). ¿Continuar?","directConn":"Conectando directamente con el teléfono…","directFail":"No es posible la conexión directa en esta red. Prueba con Wi-Fi o con otra red.","error":"Error: {e}","paused":"En pausa (por quien lo envía)","inProgress":"Transferencia directa en curso","pctOf":"{pct} % · {a} de {b}","received":"Archivo recibido ✓ Está en tus descargas.","file":"archivo"},"es":{"title":"Enlace Swap – recibir un archivo","tag":"Alguien te está enviando un archivo en directo.","connecting":"Conectando con el móvil…","wait":"Espera unos segundos","download":"Descargar","cancel":"Cancelar","chip1":"⚡ Directo, sin servidor","chip2":"🔒 Cifrado","chip3":"∞ Sin límite de tamaño","foot1":"El archivo viene directamente del móvil de quien lo envía: tiene que mantener Swap abierto.","foot2":"Mantén esta página abierta hasta el final.","invalid":"Enlace no válido","askNew":"Pide un enlace nuevo a quien te lo ha enviado.","unreachable":"Móvil inaccesible","openSwap":"Quien lo envía tiene que abrir Swap. Reintentando automáticamente…","stopped":"Quien lo envía ha detenido la transferencia.","cancelled":"Descarga cancelada.","memConfirm":"Este navegador guardará el archivo en memoria hasta el final ({size}). ¿Continuar?","directConn":"Conectando directamente con el móvil…","directFail":"No es posible la conexión directa en esta red. Prueba con wifi o con otra red.","error":"Error: {e}","paused":"En pausa (por quien lo envía)","inProgress":"Transferencia directa en curso","pctOf":"{pct} % · {a} de {b}","received":"Archivo recibido ✓ Está en tus descargas.","file":"archivo"},"pt_BR":{"title":"Link Swap – receber um arquivo","tag":"Alguém está te enviando um arquivo direto.","connecting":"Conectando ao celular…","wait":"Aguarde alguns segundos","download":"Baixar","cancel":"Cancelar","chip1":"⚡ Direto, sem servidor","chip2":"🔒 Criptografado","chip3":"∞ Sem limite de tamanho","foot1":"O arquivo vem direto do celular de quem enviou: a pessoa precisa deixar o Swap aberto.","foot2":"Deixe esta página aberta até o fim.","invalid":"Link inválido","askNew":"Peça um novo link para quem enviou.","unreachable":"Celular inacessível","openSwap":"Quem enviou precisa abrir o Swap. Tentando de novo automaticamente…","stopped":"Quem enviou interrompeu a transferência.","cancelled":"Download cancelado.","memConfirm":"Este navegador vai manter o arquivo na memória até o fim ({size}). Continuar?","directConn":"Conectando direto ao celular…","directFail":"Conexão direta impossível nesta rede. Tente no Wi-Fi ou em outra rede.","error":"Erro: {e}","paused":"Pausado (por quem enviou)","inProgress":"Transferência direta em andamento","pctOf":"{pct}% · {a} de {b}","received":"Arquivo recebido ✓ Está nos seus downloads.","file":"arquivo"},"ru":{"title":"Ссылка Swap – получение файла","tag":"Тебе напрямую отправляют файл.","connecting":"Подключение к телефону…","wait":"Подожди несколько секунд","download":"Скачать","cancel":"Отмена","chip1":"⚡ Напрямую, без сервера","chip2":"🔒 Зашифровано","chip3":"∞ Без ограничения размера","foot1":"Файл идёт напрямую с телефона отправителя: у него должен быть открыт Swap.","foot2":"Не закрывай эту страницу до конца загрузки.","invalid":"Недействительная ссылка","askNew":"Попроси у отправителя новую ссылку.","unreachable":"Телефон недоступен","openSwap":"Отправителю нужно открыть Swap. Повторяем попытку автоматически…","stopped":"Отправитель остановил передачу.","cancelled":"Скачивание отменено.","memConfirm":"Этот браузер будет держать файл в памяти до конца загрузки ({size}). Продолжить?","directConn":"Прямое подключение к телефону…","directFail":"В этой сети прямое подключение невозможно. Попробуй через Wi-Fi или другую сеть.","error":"Ошибка: {e}","paused":"Пауза (поставил отправитель)","inProgress":"Идёт прямая передача","pctOf":"{pct} % · {a} из {b}","received":"Файл получен ✓ Он в твоих загрузках.","file":"файл"},"de":{"title":"Swap-Link – Datei empfangen","tag":"Jemand schickt dir direkt eine Datei.","connecting":"Verbindung zum Handy…","wait":"Einen Moment bitte","download":"Herunterladen","cancel":"Abbrechen","chip1":"⚡ Direkt, ohne Server","chip2":"🔒 Verschlüsselt","chip3":"∞ Ohne Größenlimit","foot1":"Die Datei kommt direkt vom Handy des Absenders: Swap muss dort geöffnet bleiben.","foot2":"Lass diese Seite bis zum Ende geöffnet.","invalid":"Ungültiger Link","askNew":"Bitte den Absender um einen neuen Link.","unreachable":"Handy nicht erreichbar","openSwap":"Der Absender muss Swap öffnen. Neuer Versuch läuft automatisch…","stopped":"Der Absender hat die Übertragung beendet.","cancelled":"Download abgebrochen.","memConfirm":"Dieser Browser behält die Datei bis zum Ende im Speicher ({size}). Fortfahren?","directConn":"Direkte Verbindung zum Handy…","directFail":"Direkte Verbindung in diesem Netzwerk nicht möglich. Versuch es im WLAN oder in einem anderen Netzwerk.","error":"Fehler: {e}","paused":"Pausiert (vom Absender)","inProgress":"Direkte Übertragung läuft","pctOf":"{pct} % · {a} von {b}","received":"Datei empfangen ✓ Sie ist in deinen Downloads.","file":"Datei"},"it":{"title":"Link Swap – ricevi un file","tag":"Qualcuno ti sta inviando un file in diretta.","connecting":"Connessione al telefono…","wait":"Attendi qualche secondo","download":"Scarica","cancel":"Annulla","chip1":"⚡ Diretto, senza server","chip2":"🔒 Crittografato","chip3":"∞ Nessun limite di dimensione","foot1":"Il file arriva direttamente dal telefono di chi lo invia: deve tenere Swap aperto.","foot2":"Tieni aperta questa pagina fino alla fine.","invalid":"Link non valido","askNew":"Chiedi un nuovo link a chi te l’ha inviato.","unreachable":"Telefono irraggiungibile","openSwap":"Chi invia deve aprire Swap. Nuovo tentativo automatico…","stopped":"Chi invia ha interrotto il trasferimento.","cancelled":"Download annullato.","memConfirm":"Questo browser terrà il file in memoria fino alla fine ({size}). Continuare?","directConn":"Connessione diretta al telefono…","directFail":"Connessione diretta impossibile su questa rete. Prova con il Wi-Fi o un’altra rete.","error":"Errore: {e}","paused":"In pausa (da chi invia)","inProgress":"Trasferimento diretto in corso","pctOf":"{pct}% · {a} di {b}","received":"File ricevuto ✓ Lo trovi nei tuoi download.","file":"file"},"pl":{"title":"Link Swap – odbierz plik","tag":"Ktoś wysyła ci plik bezpośrednio.","connecting":"Łączenie z telefonem…","wait":"Poczekaj kilka sekund","download":"Pobierz","cancel":"Anuluj","chip1":"⚡ Bezpośrednio, bez serwera","chip2":"🔒 Szyfrowane","chip3":"∞ Bez limitu rozmiaru","foot1":"Plik idzie prosto z telefonu nadawcy: musi on mieć otwarty Swap.","foot2":"Nie zamykaj tej strony do końca.","invalid":"Nieprawidłowy link","askNew":"Poproś nadawcę o nowy link.","unreachable":"Telefon nieosiągalny","openSwap":"Nadawca musi otworzyć Swap. Ponawiam automatycznie…","stopped":"Nadawca zatrzymał transfer.","cancelled":"Pobieranie anulowane.","memConfirm":"Ta przeglądarka będzie trzymać plik w pamięci do końca ({size}). Kontynuować?","directConn":"Bezpośrednie łączenie z telefonem…","directFail":"Bezpośrednie połączenie w tej sieci jest niemożliwe. Spróbuj przez Wi-Fi lub inną sieć.","error":"Błąd: {e}","paused":"Wstrzymano (przez nadawcę)","inProgress":"Trwa bezpośredni transfer","pctOf":"{pct}% · {a} z {b}","received":"Plik odebrany ✓ Jest w twoich pobranych.","file":"plik"},"tr":{"title":"Swap Bağlantısı – dosya al","tag":"Biri sana doğrudan bir dosya gönderiyor.","connecting":"Telefona bağlanılıyor…","wait":"Birkaç saniye bekle","download":"İndir","cancel":"İptal","chip1":"⚡ Doğrudan, sunucusuz","chip2":"🔒 Şifreli","chip3":"∞ Boyut sınırı yok","foot1":"Dosya doğrudan gönderenin telefonundan gelir: Swap’ı açık tutması gerekir.","foot2":"İşlem bitene kadar bu sayfayı açık tut.","invalid":"Geçersiz bağlantı","askNew":"Gönderenden yeni bir bağlantı iste.","unreachable":"Telefona ulaşılamıyor","openSwap":"Gönderenin Swap’ı açması gerekiyor. Otomatik olarak yeniden deneniyor…","stopped":"Gönderen aktarımı durdurdu.","cancelled":"İndirme iptal edildi.","memConfirm":"Bu tarayıcı dosyayı sonuna kadar bellekte tutacak ({size}). Devam edilsin mi?","directConn":"Telefona doğrudan bağlanılıyor…","directFail":"Bu ağda doğrudan bağlantı kurulamıyor. Wi-Fi’ı ya da başka bir ağı dene.","error":"Hata: {e}","paused":"Duraklatıldı (gönderen tarafından)","inProgress":"Doğrudan aktarım sürüyor","pctOf":"%{pct} · {a} / {b}","received":"Dosya alındı ✓ İndirilenler klasöründe.","file":"dosya"},"ja":{"title":"Swapリンク – ファイルを受け取る","tag":"あなたにファイルが直接送られています。","connecting":"スマホに接続中…","wait":"数秒お待ちください","download":"ダウンロード","cancel":"キャンセル","chip1":"⚡ サーバーなしで直接","chip2":"🔒 暗号化","chip3":"∞ サイズ無制限","foot1":"ファイルは送信者のスマホから直接届きます。送信者は Swap を開いたままにする必要があります。","foot2":"完了するまでこのページを開いたままにしてください。","invalid":"無効なリンクです","askNew":"送信者に新しいリンクを頼んでください。","unreachable":"スマホに接続できません","openSwap":"送信者が Swap を開く必要があります。自動で再試行しています…","stopped":"送信者が転送を中止しました。","cancelled":"ダウンロードをキャンセルしました。","memConfirm":"このブラウザは完了までファイルをメモリに保持します（{size}）。続けますか？","directConn":"スマホに直接接続中…","directFail":"このネットワークでは直接接続できません。Wi-Fi か別のネットワークでお試しください。","error":"エラー：{e}","paused":"一時停止中（送信者による）","inProgress":"直接転送中","pctOf":"{pct}%・{a} / {b}","received":"ファイルを受信しました ✓ ダウンロードフォルダにあります。","file":"ファイル"},"ko":{"title":"Swap 링크 – 파일 받기","tag":"누군가 파일을 바로 보내고 있어요.","connecting":"휴대폰에 연결하는 중…","wait":"잠시만 기다려 주세요","download":"다운로드","cancel":"취소","chip1":"⚡ 서버 없이 직접","chip2":"🔒 암호화","chip3":"∞ 크기 제한 없음","foot1":"파일은 보낸 사람의 휴대폰에서 바로 와요. 보낸 사람이 Swap을 열어 두어야 해요.","foot2":"끝날 때까지 이 페이지를 열어 두세요.","invalid":"잘못된 링크","askNew":"보낸 사람에게 새 링크를 요청하세요.","unreachable":"휴대폰에 연결할 수 없어요","openSwap":"보낸 사람이 Swap을 열어야 해요. 자동으로 다시 시도하는 중…","stopped":"보낸 사람이 전송을 중단했어요.","cancelled":"다운로드를 취소했어요.","memConfirm":"이 브라우저는 끝날 때까지 파일을 메모리에 보관해요 ({size}). 계속할까요?","directConn":"휴대폰에 직접 연결하는 중…","directFail":"이 네트워크에서는 직접 연결할 수 없어요. Wi-Fi나 다른 네트워크로 시도해 보세요.","error":"오류: {e}","paused":"일시정지됨 (보낸 사람)","inProgress":"직접 전송 중","pctOf":"{pct}% · {a} / {b}","received":"파일을 받았어요 ✓ 다운로드 폴더에 있어요.","file":"파일"},"zh":{"title":"Swap 链接 – 接收文件","tag":"有人正在直接给你发送文件。","connecting":"正在连接手机…","wait":"请稍等几秒","download":"下载","cancel":"取消","chip1":"⚡ 直连，无需服务器","chip2":"🔒 加密","chip3":"∞ 不限大小","foot1":"文件直接来自发送者的手机：对方需要保持 Swap 打开。","foot2":"请保持此页面打开直到完成。","invalid":"链接无效","askNew":"请让发送者重新发一个链接。","unreachable":"无法连接手机","openSwap":"发送者需要打开 Swap。正在自动重试…","stopped":"发送者已停止传输。","cancelled":"下载已取消。","memConfirm":"此浏览器会把文件保存在内存中直到完成（{size}）。继续吗？","directConn":"正在直连手机…","directFail":"此网络无法直连。请尝试 Wi-Fi 或其他网络。","error":"错误：{e}","paused":"已暂停（由发送者）","inProgress":"正在直接传输","pctOf":"{pct}% · {a} / {b}","received":"已收到文件 ✓ 它在你的下载文件夹中。","file":"文件"},"id":{"title":"Tautan Swap – terima file","tag":"Seseorang sedang mengirim file langsung kepadamu.","connecting":"Menyambung ke ponsel…","wait":"Tunggu beberapa detik","download":"Unduh","cancel":"Batal","chip1":"⚡ Langsung, tanpa server","chip2":"🔒 Terenkripsi","chip3":"∞ Tanpa batas ukuran","foot1":"File datang langsung dari ponsel pengirim: pengirim harus membiarkan Swap tetap terbuka.","foot2":"Biarkan halaman ini terbuka sampai selesai.","invalid":"Tautan tidak valid","askNew":"Minta tautan baru ke pengirim.","unreachable":"Ponsel tidak terjangkau","openSwap":"Pengirim harus membuka Swap. Mencoba lagi otomatis…","stopped":"Pengirim menghentikan transfer.","cancelled":"Unduhan dibatalkan.","memConfirm":"Browser ini akan menyimpan file di memori sampai selesai ({size}). Lanjutkan?","directConn":"Menyambung langsung ke ponsel…","directFail":"Koneksi langsung tidak bisa di jaringan ini. Coba pakai Wi-Fi atau jaringan lain.","error":"Kesalahan: {e}","paused":"Dijeda (oleh pengirim)","inProgress":"Transfer langsung berlangsung","pctOf":"{pct}% · {a} dari {b}","received":"File diterima ✓ Ada di folder unduhanmu.","file":"file"},"vi":{"title":"Liên kết Swap – nhận tệp","tag":"Có người đang gửi trực tiếp một tệp cho bạn.","connecting":"Đang kết nối với điện thoại…","wait":"Vui lòng chờ vài giây","download":"Tải xuống","cancel":"Hủy","chip1":"⚡ Trực tiếp, không qua máy chủ","chip2":"🔒 Được mã hóa","chip3":"∞ Không giới hạn dung lượng","foot1":"Tệp được gửi thẳng từ điện thoại người gửi: người gửi cần giữ Swap mở.","foot2":"Hãy giữ trang này mở đến khi xong.","invalid":"Liên kết không hợp lệ","askNew":"Hãy xin người gửi một liên kết mới.","unreachable":"Không kết nối được điện thoại","openSwap":"Người gửi cần mở Swap. Đang tự động thử lại…","stopped":"Người gửi đã dừng truyền.","cancelled":"Đã hủy tải xuống.","memConfirm":"Trình duyệt này sẽ giữ tệp trong bộ nhớ đến khi xong ({size}). Tiếp tục?","directConn":"Đang kết nối trực tiếp với điện thoại…","directFail":"Không thể kết nối trực tiếp trên mạng này. Hãy thử Wi-Fi hoặc mạng khác.","error":"Lỗi: {e}","paused":"Đã tạm dừng (bởi người gửi)","inProgress":"Đang truyền trực tiếp","pctOf":"{pct}% · {a} / {b}","received":"Đã nhận tệp ✓ Tệp nằm trong mục tải xuống.","file":"tệp"},"th":{"title":"ลิงก์ Swap – รับไฟล์","tag":"มีคนกำลังส่งไฟล์ถึงคุณโดยตรง","connecting":"กำลังเชื่อมต่อกับโทรศัพท์…","wait":"รอสักครู่","download":"ดาวน์โหลด","cancel":"ยกเลิก","chip1":"⚡ ส่งตรง ไม่ผ่านเซิร์ฟเวอร์","chip2":"🔒 เข้ารหัส","chip3":"∞ ไม่จำกัดขนาด","foot1":"ไฟล์ส่งตรงจากโทรศัพท์ของผู้ส่ง ผู้ส่งต้องเปิด Swap ค้างไว้","foot2":"เปิดหน้านี้ไว้จนกว่าจะเสร็จ","invalid":"ลิงก์ไม่ถูกต้อง","askNew":"ขอลิงก์ใหม่จากผู้ส่ง","unreachable":"ติดต่อโทรศัพท์ไม่ได้","openSwap":"ผู้ส่งต้องเปิด Swap กำลังลองใหม่อัตโนมัติ…","stopped":"ผู้ส่งหยุดการโอนแล้ว","cancelled":"ยกเลิกการดาวน์โหลดแล้ว","memConfirm":"เบราว์เซอร์นี้จะเก็บไฟล์ไว้ในหน่วยความจำจนเสร็จ ({size}) ดำเนินการต่อไหม","directConn":"กำลังเชื่อมต่อโทรศัพท์โดยตรง…","directFail":"เชื่อมต่อโดยตรงในเครือข่ายนี้ไม่ได้ ลองใช้ Wi-Fi หรือเครือข่ายอื่น","error":"ข้อผิดพลาด: {e}","paused":"หยุดชั่วคราว (โดยผู้ส่ง)","inProgress":"กำลังโอนโดยตรง","pctOf":"{pct}% · {a} จาก {b}","received":"ได้รับไฟล์แล้ว ✓ อยู่ในโฟลเดอร์ดาวน์โหลดของคุณ","file":"ไฟล์"},"ar":{"title":"رابط Swap – استلام ملف","tag":"شخص ما يرسل إليك ملفًا مباشرةً.","connecting":"جارٍ الاتصال بالهاتف…","wait":"انتظر بضع ثوانٍ","download":"تنزيل","cancel":"إلغاء","chip1":"⚡ مباشر، بلا خادم","chip2":"🔒 مشفّر","chip3":"∞ بلا حد للحجم","foot1":"يأتي الملف مباشرةً من هاتف المرسل: يجب أن يُبقي Swap مفتوحًا.","foot2":"أبقِ هذه الصفحة مفتوحة حتى النهاية.","invalid":"رابط غير صالح","askNew":"اطلب رابطًا جديدًا من المرسل.","unreachable":"تعذّر الوصول إلى الهاتف","openSwap":"يجب أن يفتح المرسل Swap. تتم إعادة المحاولة تلقائيًا…","stopped":"أوقف المرسل النقل.","cancelled":"تم إلغاء التنزيل.","memConfirm":"سيحتفظ هذا المتصفح بالملف في الذاكرة حتى النهاية ({size}). هل تريد المتابعة؟","directConn":"جارٍ الاتصال المباشر بالهاتف…","directFail":"الاتصال المباشر غير ممكن على هذه الشبكة. جرّب Wi-Fi أو شبكة أخرى.","error":"خطأ: {e}","paused":"متوقف مؤقتًا (من المرسل)","inProgress":"النقل المباشر جارٍ","pctOf":"{pct}٪ · {a} من {b}","received":"تم استلام الملف ✓ ستجده في التنزيلات.","file":"ملف"}};
 (() => {
+  const LANG = (() => {
+    const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map((l) => String(l).toLowerCase().replace('_', '-'));
+    for (const l of list) {
+      const [b, r] = l.split('-');
+      if (b === 'es') return r === 'es' ? 'es' : 'es_419';
+      if (b === 'pt') return 'pt_BR';
+      if (b === 'in') return 'id';
+      if (I18N[b]) return b;
+    }
+    return 'en';
+  })();
+  const TAG = { es_419: 'es-419', pt_BR: 'pt-BR', zh: 'zh-CN' }[LANG] || LANG;
+  const L = I18N[LANG];
+  const T = (k, a) => (L[k] || I18N.fr[k]).replace(/\{(\w+)\}/g, (_, n) => (a && a[n] != null ? a[n] : ''));
+  document.documentElement.lang = TAG;
+  if (LANG === 'ar') document.documentElement.dir = 'rtl';
+  document.title = T('title');
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t); });
+  const UNITS = LANG === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : LANG === 'ru' ? ['Б', 'КБ', 'МБ', 'ГБ'] : ['B', 'KB', 'MB', 'GB'];
+  const num = (v, d) => { try { return v.toLocaleString(TAG, { minimumFractionDigits: d, maximumFractionDigits: d }); } catch (e) { return v.toFixed(d); } };
+  const dur = (v, u) => { try { return new Intl.NumberFormat(TAG, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: u === 'hour' ? 1 : 0 }).format(v); } catch (e) { return num(v, u === 'hour' ? 1 : 0) + ' ' + ({ second: 's', minute: 'min', hour: 'h' })[u]; } };
   const SUPABASE_URL = 'https://hgetvxjfougiwfrhvfws.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_l-A_Mu8IFaXVItNYHSeVkw_dSesRZ9O';
   const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
   const $ = (id) => document.getElementById(id);
   const token = (location.hash || '').slice(1).replace(/[^A-Za-z0-9]/g, '');
 
-  const fmt = (b) => {
-    if (b >= 1 << 30) return (b / (1 << 30)).toFixed(2).replace('.', ',') + ' Go';
-    if (b >= 1 << 20) return (b / (1 << 20)).toFixed(1).replace('.', ',') + ' Mo';
-    if (b >= 1 << 10) return Math.round(b / 1024) + ' Ko';
-    return b + ' o';
+  const fmt = (b) => '\u2066' + fmtRaw(b) + '\u2069';
+  const fmtRaw = (b) => {
+    if (b >= 1 << 30) return num(b / (1 << 30), 2) + ' ' + UNITS[3];
+    if (b >= 1 << 20) return num(b / (1 << 20), 1) + ' ' + UNITS[2];
+    if (b >= 1 << 10) return num(Math.round(b / 1024), 0) + ' ' + UNITS[1];
+    return b + ' ' + UNITS[0];
   };
   const iconOf = (n) => {
     const e = (n.split('.').pop() || '').toLowerCase();
@@ -98,8 +123,8 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
   const status = (t, cls) => { const s = $('status'); s.textContent = t; s.className = 'status' + (cls ? ' ' + cls : ''); };
 
   if (!token || !window.supabase) {
-    $('name').textContent = 'Lien invalide';
-    $('size').textContent = 'Demande un nouveau lien à l’envoyeur.';
+    $('name').textContent = T('invalid');
+    $('size').textContent = T('askNew');
     return;
   }
 
@@ -118,8 +143,8 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
       const iv = setInterval(() => { if (meta) clearInterval(iv); else send({ t: 'hello' }); }, 3000);
       setTimeout(() => {
         if (!meta) {
-          $('name').textContent = 'Téléphone injoignable';
-          $('size').textContent = 'L’envoyeur doit ouvrir Swap. On réessaie tout seul…';
+          $('name').textContent = T('unreachable');
+          $('size').textContent = T('openSwap');
         }
       }, 9000);
     }
@@ -128,8 +153,8 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
   async function onSignal(m) {
     if (m.from !== 'phone') return;
     if (m.t === 'meta' && !meta) {
-      meta = { name: String(m.name || 'fichier'), size: Number(m.size) || 0 };
-      document.title = meta.name + ' – Lien Swap';
+      meta = { name: String(m.name || T('file')), size: Number(m.size) || 0 };
+      document.title = meta.name + ' – ' + T('title').split(' – ')[0];
       $('ico').textContent = iconOf(meta.name);
       $('name').textContent = meta.name;
       $('size').textContent = fmt(meta.size);
@@ -149,11 +174,10 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
       const c = new RTCIceCandidate({ candidate: m.c, sdpMid: m.m, sdpMLineIndex: m.i });
       if (remoteSet) pc.addIceCandidate(c).catch(() => {}); else pending.push(c);
     } else if (m.t === 'cancel') {
-      fail('L’envoyeur a arrêté le transfert.');
+      fail(T('stopped'));
     }
   }
 
-  // ---- Où écrire le fichier : choix du dossier (ordinateur), flux direct, ou mémoire.
   async function openSink(name, size) {
     if (window.showSaveFilePicker && !/Android|iPhone|iPad/i.test(navigator.userAgent)) {
       try {
@@ -175,7 +199,7 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
           await new Promise((ok, ko) => {
             mc.port1.onmessage = (e) => {
               if (e.data && e.data.type === 'ready') ok();
-              if (e.data && e.data.type === 'cancel') fail('Téléchargement annulé.');
+              if (e.data && e.data.type === 'cancel') fail(T('cancelled'));
             };
             sw.postMessage({ type: 'swap-stream', id: dlId, name, size }, [mc.port2]);
             setTimeout(() => ko(new Error('sw')), 4000);
@@ -191,9 +215,9 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
             abort: () => { clearInterval(ping); mc.port1.postMessage({ type: 'abort' }); },
           };
         }
-      } catch (e) { /* on passe au plan C */ }
+      } catch (e) {}
     }
-    if (size > 1.5 * (1 << 30) && !confirm('Ce navigateur va garder le fichier en mémoire jusqu’à la fin (' + fmt(size) + '). Continuer ?')) return null;
+    if (size > 1.5 * (1 << 30) && !confirm(T('memConfirm', { size: fmt(size) }))) return null;
     const parts = [];
     return {
       write: (u8) => { parts.push(u8.slice()); },
@@ -215,7 +239,7 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
     $('go').classList.add('hide');
     $('stop').classList.remove('hide');
     $('prog').classList.remove('hide');
-    status('Connexion directe au téléphone…');
+    status(T('directConn'));
     id = Math.random().toString(36).slice(2) + Date.now().toString(36);
     pc = new RTCPeerConnection({ iceServers: ICE });
     pc.onicecandidate = (e) => {
@@ -223,20 +247,20 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
     };
     pc.onconnectionstatechange = () => {
       if (pc && pc.connectionState === 'failed' && !finished) {
-        fail('Connexion directe impossible sur ce réseau. Essaie en Wi-Fi ou sur un autre réseau.');
+        fail(T('directFail'));
       }
     };
     pc.ondatachannel = (e) => {
       dc = e.channel;
       dc.binaryType = 'arraybuffer';
-      dc.onmessage = (ev) => { chain = chain.then(() => onData(ev.data)).catch((er) => fail('Erreur : ' + er)); };
+      dc.onmessage = (ev) => { chain = chain.then(() => onData(ev.data)).catch((er) => fail(T('error', { e: er }))); };
     };
     send({ t: 'acc', id, offset: 0 });
   };
 
   $('stop').onclick = () => {
     if (id) send({ t: 'cancel', id });
-    fail('Téléchargement annulé.');
+    fail(T('cancelled'));
   };
 
   async function onData(d) {
@@ -247,12 +271,12 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
         if (dc && dc.readyState === 'open') dc.send('ack:' + received);
         done();
       } else if (d === 'pause') {
-        status('En pause (par l’envoyeur)');
+        status(T('paused'));
       } else if (d === 'play') {
-        status('Transfert direct en cours');
+        status(T('inProgress'));
       } else if (d[0] === '{') {
         t0 = rateT = performance.now();
-        status('Transfert direct en cours');
+        status(T('inProgress'));
       }
       return;
     }
@@ -269,14 +293,14 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
   function draw() {
     const pct = meta.size ? Math.floor(received * 100 / meta.size) : 0;
     $('fill').style.width = Math.max(2, pct) + '%';
-    $('pct').textContent = pct + ' % · ' + fmt(received) + ' sur ' + fmt(meta.size);
+    $('pct').textContent = T('pctOf', { pct, a: fmt(received), b: fmt(meta.size) });
     const now = performance.now();
     if (now - rateT >= 1000) {
       const sp = (received - rateB) * 1000 / (now - rateT);
       rateT = now; rateB = received;
       const left = sp > 0 ? (meta.size - received) / sp : 0;
-      const eta = left <= 0 ? '' : left < 60 ? ' · ' + Math.ceil(left) + ' s' : left < 3600 ? ' · ' + Math.ceil(left / 60) + ' min' : ' · ' + (left / 3600).toFixed(1).replace('.', ',') + ' h';
-      $('speed').textContent = fmt(Math.round(sp)) + '/s' + eta;
+      const eta = left <= 0 ? '' : ' · ' + (left < 60 ? dur(Math.ceil(left), 'second') : left < 3600 ? dur(Math.ceil(left / 60), 'minute') : dur(left / 3600, 'hour'));
+      $('speed').textContent = '\u2066' + fmtRaw(Math.round(sp)) + '/s\u2069' + eta;
     }
   }
 
@@ -284,10 +308,10 @@ button.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color
     finished = true;
     $('fill').style.width = '100%';
     $('fill').style.animation = 'none';
-    $('pct').textContent = '100 % · ' + fmt(meta.size);
+    $('pct').textContent = T('pctOf', { pct: 100, a: fmt(meta.size), b: fmt(meta.size) });
     $('speed').textContent = '';
     $('stop').classList.add('hide');
-    status('Fichier reçu ✓ Il est dans tes téléchargements.', 'ok');
+    status(T('received'), 'ok');
     cleanup();
   }
 
