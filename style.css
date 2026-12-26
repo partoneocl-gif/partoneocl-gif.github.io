@@ -69,3 +69,9 @@ table.data td{color:#D6D9EE}
 table.data td:first-child{color:var(--fg);font-weight:600;white-space:nowrap}
 .scroll{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
 @media (max-width:620px){.grid{grid-template-columns:1fr}table.data td:first-child{white-space:normal}}
+.lang{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--fg);cursor:pointer}
+.lang svg{width:15px;height:15px;fill:none;stroke:var(--mint);stroke-width:2}
+.lang select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:16px}
+[dir=rtl] .top nav{margin-left:0;margin-right:auto}
+[dir=rtl] section ul,[dir=rtl] .sum ul,[dir=rtl] .toc ol{padding-left:0;padding-right:22px}
+@media (max-width:420px){.top nav .pill{padding:6px 9px;font-size:12.5px}.lang{padding:6px 9px}.word{font-size:18px}}

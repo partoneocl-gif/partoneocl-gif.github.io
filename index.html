@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07080F">
+<head><script>(function(){try{if(localStorage.getItem('swapLang'))return;var s=["en", "es", "es-419", "pt-br", "de", "it", "pl", "ru", "tr", "ar", "ja", "ko", "zh", "id", "vi", "th"];var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']);for(var i=0;i<l.length;i++){var x=String(l[i]).toLowerCase();if(x.indexOf('fr')==0)return;var m=x.indexOf('es-')==0&&x!='es-es'?'es-419':x.indexOf('pt')==0?'pt-br':x.split('-')[0];if(s.indexOf(m)>=0){location.replace('/'+m+'/');return}}}catch(e){}})();</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#07080F" name="theme-color"/>
 <title>Swap : la messagerie des joueurs, fichiers sans limite</title>
-<meta name="description" content="Swap réunit discussions privées, serveurs avec salons vocaux, appels, une Communauté de joueurs et l'envoi de fichiers de toute taille de téléphone à téléphone.">
-<link rel="stylesheet" href="style.css">
+<meta content="Swap réunit discussions privées, serveurs avec salons vocaux, appels, une Communauté de joueurs et l'envoi de fichiers de toute taille de téléphone à téléphone." name="description"/>
+<link href="style.css" rel="stylesheet"/>
 <style>
 .hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:28px 0 6px}
 .hero2 h1{font-size:clamp(36px,6.4vw,58px);line-height:1.04;letter-spacing:-1.5px;margin:0 0 14px}
@@ -120,16 +121,15 @@
 @media (min-width:761px) and (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.prog i{animation:none}}
 </style>
-</head>
+<link href="https://partoneocl-gif.github.io/" hreflang="fr" rel="alternate"/><link href="https://partoneocl-gif.github.io/en/" hreflang="en" rel="alternate"/><link href="https://partoneocl-gif.github.io/es/" hreflang="es" rel="alternate"/><link href="https://partoneocl-gif.github.io/es-419/" hreflang="es-419" rel="alternate"/><link href="https://partoneocl-gif.github.io/pt-br/" hreflang="pt-BR" rel="alternate"/><link href="https://partoneocl-gif.github.io/de/" hreflang="de" rel="alternate"/><link href="https://partoneocl-gif.github.io/it/" hreflang="it" rel="alternate"/><link href="https://partoneocl-gif.github.io/pl/" hreflang="pl" rel="alternate"/><link href="https://partoneocl-gif.github.io/ru/" hreflang="ru" rel="alternate"/><link href="https://partoneocl-gif.github.io/tr/" hreflang="tr" rel="alternate"/><link href="https://partoneocl-gif.github.io/ar/" hreflang="ar" rel="alternate"/><link href="https://partoneocl-gif.github.io/ja/" hreflang="ja" rel="alternate"/><link href="https://partoneocl-gif.github.io/ko/" hreflang="ko" rel="alternate"/><link href="https://partoneocl-gif.github.io/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://partoneocl-gif.github.io/id/" hreflang="id" rel="alternate"/><link href="https://partoneocl-gif.github.io/vi/" hreflang="vi" rel="alternate"/><link href="https://partoneocl-gif.github.io/th/" hreflang="th" rel="alternate"/><link href="https://partoneocl-gif.github.io/" hreflang="x-default" rel="alternate"/></head>
 <body>
 <header class="top"><div class="in">
-<a class="logo" href="index.html" aria-label="Accueil Swap">
+<a aria-label="Accueil Swap" class="logo" href="index.html">
 <svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg>
 <span class="word">Swap</span></a>
-<nav><a class="pill" href="conditions.html">Conditions</a><a class="pill" href="confidentialite.html">Confidentialité</a></nav>
+<nav><a class="pill" href="conditions.html">Conditions</a><a class="pill" href="confidentialite.html">Confidentialité</a><label class="lang"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9"></path></svg><span>FR</span><select aria-label="Langue" onchange="try{localStorage.setItem('swapLang',this.value)}catch(e){};location.href=this.value+''"><option selected="" value="/">Français</option><option value="/en/">English</option><option value="/es/">Español</option><option value="/es-419/">Español (Latinoamérica)</option><option value="/pt-br/">Português (Brasil)</option><option value="/de/">Deutsch</option><option value="/it/">Italiano</option><option value="/pl/">Polski</option><option value="/ru/">Русский</option><option value="/tr/">Türkçe</option><option value="/ar/">العربية</option><option value="/ja/">日本語</option><option value="/ko/">한국어</option><option value="/zh/">中文</option><option value="/id/">Bahasa Indonesia</option><option value="/vi/">Tiếng Việt</option><option value="/th/">ไทย</option></select></label></nav>
 </div></header>
 <main>
-
 <div class="hero2">
 <div>
 <h1>Parle, joue, <span>échange sans limite.</span></h1>
@@ -137,7 +137,7 @@
 <div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Recevoir l'application</a><a class="cta ghost" href="#fonctions">Découvrir</a></div>
 <div class="meta"><span class="tag">Android</span><span class="tag">Gratuit</span><span class="tag">Sans publicité</span><span class="tag">16 langues</span><span class="tag">15 ans et plus</span></div>
 </div>
-<div class="phone" aria-hidden="true">
+<div aria-hidden="true" class="phone">
 <div class="screen srv">
 <div class="rail"><i class="r on" style="background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF)">V</i><i class="r" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">N</i><i class="r" style="background:linear-gradient(135deg,#6BB8FF,#8C5AFF)">A</i><i class="r" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">R</i><i class="r add">+</i></div>
 <div class="pane">
@@ -161,7 +161,6 @@
 <div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Invitation par lien</div>
 </div>
 </div>
-
 <div class="grid3" id="fonctions">
 <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><h3>Discussions privées</h3><p>Messages en temps réel, réactions, réponses, messages vocaux, photos et vidéos qui s'affichent directement.</p></div>
 <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg></div><h3>Serveurs et salons</h3><p>Crée ton serveur, invite par lien ou QR code, organise salons texte et vocaux, rôles et modération.</p></div>
@@ -170,7 +169,6 @@
 <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.7 1.2 2.8 2.5 3C11 9 11 6 12 3z"/></svg></div><h3>Communauté</h3><p>Partage astuces, captures et questions, trouve des joueurs pour tes parties, filtre par jeu.</p></div>
 <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.7C21 6 17 3 12 3z"/><path d="M7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01"/></svg></div><h3>À ton image</h3><p>Thèmes holographiques, bannière vidéo, musique d'ambiance, émojis de serveur… et quelques secrets à trouver.</p></div>
 </div>
-
 <div class="kicker">Transferts</div>
 <h2 class="h2">Comment un fichier voyage</h2>
 <div class="flow">
@@ -179,7 +177,6 @@
 <div class="step"><div class="num">3</div><h3>Arrivée à pleine vitesse</h3><p>Sans limite de taille, avec reprise si la connexion coupe.</p></div>
 </div>
 <div class="box">Pas encore l'application ? Avec un <b>Lien Swap</b>, ton ami reçoit le fichier directement dans son navigateur.</div>
-
 <div class="kicker" id="cloud">Swap Cloud</div>
 <h2 class="h2">Ton espace de stockage, partout avec toi</h2>
 <div class="cloud">
@@ -193,7 +190,7 @@
 <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Chaque partage se coupe à tout moment, et rien n'expire tant que tu ne supprimes pas</span></li>
 </ul>
 </div>
-<div class="cmock" aria-hidden="true">
+<div aria-hidden="true" class="cmock">
 <div class="chead"><div class="ci"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div><div><b>Swap Cloud</b><small>18,4 Go sur 50 Go</small></div></div>
 <div class="gauge"><i></i></div>
 <div class="cf"><div class="t" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">MP4</div><div><b>clutch_round_24.mp4</b><small>2,1 Go · Vidéos</small></div><em>Partagé 24 h</em></div>
@@ -201,22 +198,19 @@
 <div class="cf"><div class="t" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">PNG</div><div><b>screenshot_win.png</b><small>4,2 Mo · Captures</small></div></div>
 </div>
 </div>
-
 <div class="privacy">
-<div class="shield" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="sg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><path d="M32 5 10 13v15c0 14 9.4 25.5 22 31 12.6-5.5 22-17 22-31V13z" fill="url(#sg)" fill-opacity=".14" stroke="url(#sg)" stroke-width="3.2" stroke-linejoin="round"/><path d="m22 32 7 7 13-14" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div aria-hidden="true" class="shield"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="sg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><path d="M32 5 10 13v15c0 14 9.4 25.5 22 31 12.6-5.5 22-17 22-31V13z" fill="url(#sg)" fill-opacity=".14" stroke="url(#sg)" stroke-width="3.2" stroke-linejoin="round"/><path d="m22 32 7 7 13-14" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div>
 <h2>Ta vie privée d'abord</h2>
 <p>Pas de publicité, pas de revente de données. Les fichiers envoyés de téléphone à téléphone ne passent pas par nos serveurs, ceux de ton Swap Cloud ne sont visibles que par toi, et tes appels ne sont pas enregistrés. Tout est expliqué simplement dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
 <div class="checks"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Sans publicité</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>IP masquée par défaut</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Appels non enregistrés</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Compte supprimable</span></div>
 </div>
 </div>
-
 <div class="final">
 <h2>Prêt à rejoindre Swap ?</h2>
 <p>L'application arrive bientôt sur Google Play. Écris-nous pour faire partie des premiers testeurs.</p>
 <div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Recevoir l'application</a></div>
 </div>
-
 <footer>
 <span class="symbols">○△✕□</span>
 <span class="sp"></span>

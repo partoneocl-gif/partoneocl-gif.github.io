@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#07080F" name="theme-color"/>
+<title>Swap: komunikator dla graczy, pliki bez limitu</title>
+<meta content="Swap łączy prywatne czaty, serwery z kanałami głosowymi, rozmowy, Społeczność graczy i wysyłanie plików dowolnej wielkości z telefonu na telefon." name="description"/>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+.hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:28px 0 6px}
+.hero2 h1{font-size:clamp(36px,6.4vw,58px);line-height:1.04;letter-spacing:-1.5px;margin:0 0 14px}
+.hero2 h1 span{background:linear-gradient(90deg,#5DFFC0,#9DB8FF,#B79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .lead{font-size:18px;max-width:520px}
+.hero2 .ctas{justify-content:flex-start}
+.hero2 .meta{margin-top:20px}
+.phone{position:relative;justify-self:center;text-align:left;width:250px;height:500px;border-radius:40px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(93,255,192,.18),0 20px 80px rgba(140,90,255,.22)}
+.screen{height:100%;border-radius:31px;background:#090A12;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen:before{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at 100% 0,rgba(57,255,20,.16),transparent 70%),radial-gradient(260px 240px at 0 100%,rgba(140,90,255,.22),transparent 70%)}
+.sbar{position:relative;display:flex;align-items:center;gap:9px;padding:16px 14px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.av{width:30px;height:30px;border-radius:50%;flex:none}
+.sbar b{font-size:13.5px;display:block;line-height:1.2}
+.sbar small{font-size:11px;color:#5DFFC0}
+.msgs{position:relative;flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.b{max-width:78%;padding:8px 11px;border-radius:16px;font-size:12.5px;line-height:1.35;background:rgba(255,255,255,.07);color:#E8EAFF;border-bottom-left-radius:5px}
+.b.me{align-self:flex-end;background:linear-gradient(135deg,#39FF14,#5DFFC0 55%,#8C5AFF);color:#05140C;border-bottom-left-radius:16px;border-bottom-right-radius:5px;font-weight:600}
+.file{align-self:flex-end;width:78%;padding:10px 11px;border-radius:16px;border-bottom-right-radius:5px;background:rgba(93,255,192,.09);border:1px solid rgba(93,255,192,.3)}
+.file .n{font-size:11.5px;font-weight:700;color:#EEF0FF;display:flex;justify-content:space-between;gap:6px}
+.file .n em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.file .n span{flex:none}
+.file .n span{color:#A9AECB;font-weight:500}
+.prog{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:72%;border-radius:9px;background:linear-gradient(90deg,#39FF14,#5DFFC0,#8C5AFF);animation:fill 3.4s ease-in-out infinite}
+@keyframes fill{0%{width:18%}70%,100%{width:100%}}
+.file small{display:block;font-size:10.5px;color:#5DFFC0;margin-top:5px}
+.compose{position:relative;margin:0 10px 12px;height:38px;border-radius:19px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.bk,.ac{width:18px;height:18px;flex:none;fill:none;stroke:#C9CDE6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ac{margin-left:auto;stroke:#5DFFC0}
+.sbar .av{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#2A0F14}
+.day{align-self:center;font-size:10.5px;color:#A9AECB;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);margin-bottom:4px}
+.b s{display:block;text-decoration:none;font-size:9.5px;opacity:.6;margin-top:2px;text-align:right;font-weight:500}
+.fi{display:flex;align-items:center;gap:8px}
+.ft{width:28px;height:28px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;color:#07080F;background:linear-gradient(135deg,#5DFFC0,#8C5AFF)}
+.n2{flex:1;min-width:0;line-height:1.25}.n2 em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#EEF0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n2 span{font-size:10.5px;color:#A9AECB}
+.file small{display:flex;justify-content:space-between}
+.compose{display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 14px}
+.compose span{font-size:12px;color:#7E83A0}
+.compose i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#39FF14,#5DFFC0 55%,#8C5AFF)}
+.compose i svg{width:15px;height:15px;fill:none;stroke:#05140C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.srv{flex-direction:row}
+.rail{position:relative;width:50px;flex:none;padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:9px;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.06)}
+.r{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:#0A0B12;position:relative}
+.r.on:before{content:"";position:absolute;left:-8px;top:9px;width:3px;height:16px;border-radius:0 3px 3px 0;background:#5DFFC0}
+.r.add{background:rgba(255,255,255,.06);color:#5DFFC0;font-size:18px;font-weight:600;border:1px dashed rgba(93,255,192,.4)}
+.pane{position:relative;flex:1;min-width:0;padding:10px 9px;display:flex;flex-direction:column}
+.me{margin-top:auto;display:flex;align-items:center;gap:7px;padding:7px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+.me i{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;color:#0A0B12;background:linear-gradient(135deg,#B79BFF,#6BB8FF)}
+.me div{flex:1;min-width:0;line-height:1.2}.me b{display:block;font-size:11px}.me small{font-size:9px;color:#5DFFC0}
+.me svg{width:14px;height:14px;flex:none;fill:none;stroke:#C9CDE6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ban{height:62px;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,rgba(57,255,20,.35),rgba(93,255,192,.22) 45%,rgba(140,90,255,.45));margin-bottom:8px}
+.ban b{font-size:13.5px;line-height:1.2}
+.ban small{font-size:9.5px;color:#E2E6FF;display:flex;align-items:center;gap:4px}
+.ban em{width:6px;height:6px;border-radius:50%;background:#39FF14}
+.cat{font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#7E83A0;margin:9px 4px 4px}
+.ch{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:9px;font-size:12px;color:#B4B9D6}
+.ch svg{width:14px;height:14px;flex:none;fill:none;stroke:#7E83A0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ch span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch.on{background:rgba(93,255,192,.12);color:#F1F3FF;font-weight:700}
+.ch.on svg{stroke:#5DFFC0}
+.ch u{text-decoration:none;font-size:9.5px;font-weight:800;color:#05140C;background:#5DFFC0;border-radius:999px;padding:1px 6px}
+.vm{display:flex;align-items:center;gap:6px;padding:3px 7px 3px 28px;font-size:11px;color:#D6D9EE}
+.vm i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:8.5px;font-weight:800;color:#0A0B12;box-shadow:0 0 0 2px #090A12,0 0 0 3.5px #39FF14}
+.chip{position:absolute;padding:7px 12px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(10,11,20,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.chip svg{width:15px;height:15px}
+.c1{right:-50px;top:385px}.c2{right:-54px;top:150px}.c3{left:-44px;bottom:-16px}
+.ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF);margin-bottom:14px;box-shadow:0 10px 30px rgba(93,255,192,.18)}
+.ico svg{width:23px;height:23px;stroke:#05140C;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:46px 0 10px}
+.feat{transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-3px);border-color:rgba(93,255,192,.35)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;margin:56px 0 6px}
+.h2{font-size:clamp(26px,4.4vw,34px);letter-spacing:-.6px;margin:0 0 18px;line-height:1.15}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.step .num{font-size:13px;font-weight:800;color:#05140C;background:var(--holo);width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:17px}
+.step p{margin:0;color:var(--sub);font-size:15px}
+.privacy{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:20px;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(57,255,20,.07),rgba(93,255,192,.05) 50%,rgba(140,90,255,.10));border:1px solid rgba(93,255,192,.22)}
+.shield{width:112px;height:112px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:rgba(7,8,15,.65);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 40px rgba(93,255,192,.10),0 20px 60px rgba(140,90,255,.25)}
+.shield svg{width:62px;height:62px}
+.privacy h2{margin:0 0 8px;font-size:26px;letter-spacing:-.4px}
+.privacy p{margin:0 0 14px;color:#D6D9EE}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(7,8,15,.55);border:1px solid var(--line);color:var(--fg)}
+.checks svg{width:14px;height:14px;stroke:#5DFFC0;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.final{text-align:center;margin:60px 0 0;padding:40px 24px;border-radius:28px;background:var(--glass);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,4.6vw,36px);margin:0 0 8px;letter-spacing:-.6px}
+.final p{color:var(--sub);margin:0}
+.final .ctas{justify-content:center}
+.cloud{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.cloud .lead{font-size:16.5px;margin:0 0 16px}
+.clist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+.clist li{display:flex;gap:10px;align-items:flex-start;color:#D6D9EE;font-size:15px;line-height:1.5}
+.clist svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:#E6D84A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cmock{padding:18px;border-radius:24px;background:rgba(10,11,20,.72);border:1px solid rgba(230,200,74,.35);box-shadow:0 30px 90px rgba(230,200,74,.10),0 20px 70px rgba(140,90,255,.16)}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chead .ci{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#E6C84A 55%,#FF9F43)}
+.chead .ci svg{width:20px;height:20px;stroke:#1A1405;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chead b{font-size:15px;display:block;line-height:1.2}
+.chead small{font-size:12px;color:var(--sub)}
+.gauge{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.gauge i{display:block;height:100%;width:37%;border-radius:9px;background:linear-gradient(90deg,#FFE27A,#E6C84A,#FF9F43)}
+.cf{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-top:7px}
+.cf .t{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#07080F}
+.cf div{min-width:0;flex:1}
+.cf b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf small{font-size:11.5px;color:var(--sub)}
+.cf em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;color:#E6D84A;border:1px solid rgba(230,200,74,.4);flex:none}
+@media (max-width:760px){.cloud{grid-template-columns:1fr}.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .ctas,.hero2 .meta{justify-content:center}.phone{margin-top:18px}.grid3,.flow{grid-template-columns:1fr}.privacy{grid-template-columns:1fr;text-align:center;justify-items:center}.checks{justify-content:center}.c1{right:-34px;left:auto;top:385px}.c2{right:-34px}.c3{left:-30px;bottom:-18px}}
+@media (min-width:761px) and (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.prog i{animation:none}}
+</style>
+<link href="https://partoneocl-gif.github.io/" hreflang="fr" rel="alternate"/><link href="https://partoneocl-gif.github.io/en/" hreflang="en" rel="alternate"/><link href="https://partoneocl-gif.github.io/es/" hreflang="es" rel="alternate"/><link href="https://partoneocl-gif.github.io/es-419/" hreflang="es-419" rel="alternate"/><link href="https://partoneocl-gif.github.io/pt-br/" hreflang="pt-BR" rel="alternate"/><link href="https://partoneocl-gif.github.io/de/" hreflang="de" rel="alternate"/><link href="https://partoneocl-gif.github.io/it/" hreflang="it" rel="alternate"/><link href="https://partoneocl-gif.github.io/pl/" hreflang="pl" rel="alternate"/><link href="https://partoneocl-gif.github.io/ru/" hreflang="ru" rel="alternate"/><link href="https://partoneocl-gif.github.io/tr/" hreflang="tr" rel="alternate"/><link href="https://partoneocl-gif.github.io/ar/" hreflang="ar" rel="alternate"/><link href="https://partoneocl-gif.github.io/ja/" hreflang="ja" rel="alternate"/><link href="https://partoneocl-gif.github.io/ko/" hreflang="ko" rel="alternate"/><link href="https://partoneocl-gif.github.io/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://partoneocl-gif.github.io/id/" hreflang="id" rel="alternate"/><link href="https://partoneocl-gif.github.io/vi/" hreflang="vi" rel="alternate"/><link href="https://partoneocl-gif.github.io/th/" hreflang="th" rel="alternate"/><link href="https://partoneocl-gif.github.io/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<header class="top"><div class="in">
+<a aria-label="Strona główna Swap" class="logo" href="index.html">
+<svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg>
+<span class="word">Swap</span></a>
+<nav><a class="pill" href="conditions.html">Regulamin</a><a class="pill" href="confidentialite.html">Prywatność</a><label class="lang"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9"></path></svg><span>PL</span><select aria-label="Język" onchange="try{localStorage.setItem('swapLang',this.value)}catch(e){};location.href=this.value+''"><option value="/">Français</option><option value="/en/">English</option><option value="/es/">Español</option><option value="/es-419/">Español (Latinoamérica)</option><option value="/pt-br/">Português (Brasil)</option><option value="/de/">Deutsch</option><option value="/it/">Italiano</option><option selected="" value="/pl/">Polski</option><option value="/ru/">Русский</option><option value="/tr/">Türkçe</option><option value="/ar/">العربية</option><option value="/ja/">日本語</option><option value="/ko/">한국어</option><option value="/zh/">中文</option><option value="/id/">Bahasa Indonesia</option><option value="/vi/">Tiếng Việt</option><option value="/th/">ไทย</option></select></label></nav>
+</div></header>
+<main>
+<div class="hero2">
+<div>
+<h1>Pisz, graj, <span>dziel się bez limitu.</span></h1>
+<p class="lead">Komunikator na Androida stworzony dla graczy: prywatne czaty, serwery z kanałami głosowymi, Społeczność do dzielenia się rozgrywkami i pliki o wielkości wielu GB wysyłane prosto z telefonu na telefon.</p>
+<div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Pobierz aplikację</a><a class="cta ghost" href="#fonctions">Odkryj</a></div>
+<div class="meta"><span class="tag">Android</span><span class="tag">Za darmo</span><span class="tag">Bez reklam</span><span class="tag">16 języków</span><span class="tag">Od 15 lat</span></div>
+</div>
+<div aria-hidden="true" class="phone">
+<div class="screen srv">
+<div class="rail"><i class="r on" style="background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF)">V</i><i class="r" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">N</i><i class="r" style="background:linear-gradient(135deg,#6BB8FF,#8C5AFF)">A</i><i class="r" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">R</i><i class="r add">+</i></div>
+<div class="pane">
+<div class="ban"><b>Strażnicy</b><small><em></em>86 online · 1248 członków</small></div>
+<div class="cat">Kanały tekstowe</div>
+<div class="ch on"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>ogólny</span><u>3</u></div>
+<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>ogłoszenia</span></div>
+<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>zrzuty-ekranu</span></div>
+<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>rekrutacja</span></div>
+<div class="cat">Kanały głosowe</div>
+<div class="ch"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Squad</span></div>
+<div class="vm"><i style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">L</i><span>Lucas</span></div>
+<div class="vm"><i style="background:linear-gradient(135deg,#6BB8FF,#8C5AFF)">M</i><span>Mia</span></div>
+<div class="vm"><i style="background:linear-gradient(135deg,#5DFFC0,#39FF14)">S</i><span>Sam</span></div>
+<div class="ch"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Finał</span></div>
+<div class="me"><i>N</i><div><b>Nolan</b><small>Na głosowym · Squad</small></div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
+</div>
+</div>
+<div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="#5DFFC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Kanały głosowe</div>
+<div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="#B79BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-2.5 8-6 8-11V5l-8-3-8 3v6c0 5 3 8.5 8 11z"/></svg>Role</div>
+<div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Zaproszenie przez link</div>
+</div>
+</div>
+<div class="grid3" id="fonctions">
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><h3>Prywatne czaty</h3><p>Wiadomości w czasie rzeczywistym, reakcje, odpowiedzi, wiadomości głosowe oraz zdjęcia i filmy wyświetlane od razu.</p></div>
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg></div><h3>Serwery i kanały</h3><p>Stwórz serwer, zapraszaj przez link lub kod QR i organizuj kanały tekstowe i głosowe, role oraz moderację.</p></div>
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Rozmowy głosowe</h3><p>Dzwoń do znajomych jednym dotknięciem albo spotkaj się ze swoim squadem na kanale głosowym serwera.</p></div>
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 15c-2.8 0-4-1.5-4-3s1.2-3 4-3c4 0 6 6 10 6 2.8 0 4-1.5 4-3s-1.2-3-4-3c-4 0-6 6-10 6z"/></svg></div><h3>Pliki bez limitu</h3><p>Zapisy gier, filmy, pliki o wielkości wielu GB: trafiają z telefonu na telefon bez przechodzenia przez nasze serwery.</p></div>
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.7 1.2 2.8 2.5 3C11 9 11 6 12 3z"/></svg></div><h3>Społeczność</h3><p>Dziel się poradami, zrzutami ekranu i pytaniami, szukaj graczy do wspólnej gry i filtruj według gier.</p></div>
+<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.7C21 6 17 3 12 3z"/><path d="M7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01"/></svg></div><h3>Na twój styl</h3><p>Holograficzne motywy, baner wideo, muzyka w tle, emoji serwera… i kilka sekretów do odkrycia.</p></div>
+</div>
+<div class="kicker">Transfery</div>
+<h2 class="h2">Jak podróżuje plik</h2>
+<div class="flow">
+<div class="step"><div class="num">1</div><h3>Wybierasz plik</h3><p>Z czatu, serwera albo z karty Transfery.</p></div>
+<div class="step"><div class="num">2</div><h3>Bezpośrednie połączenie</h3><p>Dwa telefony łączą się ze sobą przez szyfrowane połączenie.</p></div>
+<div class="step"><div class="num">3</div><h3>Dotarcie z pełną prędkością</h3><p>Bez limitu rozmiaru i ze wznawianiem, jeśli połączenie zostanie przerwane.</p></div>
+</div>
+<div class="box">Nie masz jeszcze aplikacji? Dzięki <b>Linkowi Swap</b> twój znajomy odbierze plik prosto w przeglądarce.</div>
+<div class="kicker" id="cloud">Swap Cloud</div>
+<h2 class="h2">Twoje miejsce na pliki, zawsze przy tobie</h2>
+<div class="cloud">
+<div>
+<p class="lead">Przechowuj filmy z rozgrywek, zrzuty ekranu i zapisy gier w swoim osobistym miejscu, odzyskaj je na dowolnym telefonie i udostępnij jednym dotknięciem.</p>
+<ul class="clist">
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Wszystkie pliki, także ZIP, bez limitu rozmiaru pojedynczego pliku</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Foldery, ostatnie pliki i filtry</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Pobieranie wznawiane po przerwie, pliki ZIP mogą przyjść już rozpakowane</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Tymczasowe udostępnianie znajomemu lub przez link, od 1 godziny do 30 dni</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Każde udostępnienie można w każdej chwili wyłączyć, a nic nie wygasa, dopóki tego nie usuniesz</span></li>
+</ul>
+</div>
+<div aria-hidden="true" class="cmock">
+<div class="chead"><div class="ci"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div><div><b>Swap Cloud</b><small>18,4 GB z 50 GB</small></div></div>
+<div class="gauge"><i></i></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">MP4</div><div><b>clutch_round_24.mp4</b><small>2,1 GB · Filmy</small></div><em>Udostępnione 24 h</em></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#5DFFC0,#8C5AFF)">ZIP</div><div><b>origins_save.zip</b><small>3,8 GB · Zapisy gier</small></div></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">PNG</div><div><b>screenshot_win.png</b><small>4,2 MB · Zrzuty ekranu</small></div></div>
+</div>
+</div>
+<div class="privacy">
+<div aria-hidden="true" class="shield"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="sg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><path d="M32 5 10 13v15c0 14 9.4 25.5 22 31 12.6-5.5 22-17 22-31V13z" fill="url(#sg)" fill-opacity=".14" stroke="url(#sg)" stroke-width="3.2" stroke-linejoin="round"/><path d="m22 32 7 7 13-14" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div>
+<h2>Najpierw twoja prywatność</h2>
+<p>Bez reklam i bez sprzedaży danych. Pliki wysyłane z telefonu na telefon nie przechodzą przez nasze serwery, te w twoim Swap Cloud widzisz tylko ty, a twoje rozmowy nie są nagrywane. Wszystko jest prosto wyjaśnione w <a href="confidentialite.html">polityce prywatności</a>.</p>
+<div class="checks"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Bez reklam</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>IP domyślnie ukryte</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Rozmowy nienagrywane</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Konto do usunięcia</span></div>
+</div>
+</div>
+<div class="final">
+<h2>Gotowy, by dołączyć do Swap?</h2>
+<p>Aplikacja wkrótce trafi do Google Play. Napisz do nas, aby być wśród pierwszych testerów.</p>
+<div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Pobierz aplikację</a></div>
+</div>
+<footer><span class="symbols">○△✕□</span> <span class="sp"></span> <a href="index.html">Strona główna Swap</a> <a href="conditions.html">Regulamin</a> <a href="confidentialite.html">Polityka prywatności</a> <span>© 2026 Swap · Partoneo</span></footer>
+</main>
+</body>
+</html>
