@@ -19,16 +19,16 @@
 <div class="hero">
 <h1>Politique de <span>confidentialité</span></h1>
 <p class="lead">Ce que Swap sait de toi, pourquoi, avec qui c'est partagé, et comment garder le contrôle.</p>
-<div class="meta"><span class="tag">Version 2.0</span><span class="tag">En vigueur le 10 décembre 2026</span><span class="tag">RGPD</span></div>
+<div class="meta"><span class="tag">Version 2.1</span><span class="tag">En vigueur le 26 décembre 2026</span><span class="tag">RGPD</span></div>
 </div>
 
 <div class="sum">
 <h2>L'essentiel en 30 secondes</h2>
 <ul>
 <li>Nous collectons <b>le minimum</b> pour faire marcher Swap : ton compte, tes messages, tes serveurs.</li>
-<li>Tes <b>fichiers</b> vont directement de téléphone à téléphone : <b>nous ne les stockons pas</b>.</li>
+<li>Tes <b>transferts</b> vont directement de téléphone à téléphone : <b>nous ne les stockons pas</b>. Seuls les fichiers que tu ranges toi-même dans <b>Swap Cloud</b> sont gardés, et toi seul y as accès.</li>
 <li>Tes <b>appels ne sont pas enregistrés</b>.</li>
-<li>Tu peux <b>masquer ton adresse IP</b> à ton correspondant : Profil → Masquer mon adresse IP.</li>
+<li>Ton <b>adresse IP est masquée par défaut</b> à tes correspondants : Profil → Masquer mon adresse IP.</li>
 <li><b>Aucune publicité</b>, aucune revente de données.</li>
 <li>Tu peux <b>tout supprimer</b> en un geste : Profil → Supprimer mon compte.</li>
 </ul>
@@ -78,8 +78,11 @@
 
 <section id="fichiers"><h2><span class="n">3</span>Fichiers et transferts</h2>
 <p>Les fichiers sont transférés <b>directement d'un téléphone à l'autre</b> par une connexion chiffrée (WebRTC). Quand une connexion directe est impossible, ils passent par notre <b>relais technique</b>, toujours chiffrés et sans y être conservés. Seule une mention du type « nom du fichier · taille » apparaît dans la discussion.</p>
-<div class="box"><b>Par défaut, ton adresse IP est visible par ton correspondant.</b> Pour se connecter directement, les deux appareils échangent leur adresse IP, comme dans tout système pair-à-pair. La personne avec qui tu échanges un fichier, ou qui ouvre ton Lien Swap, peut donc la voir. Swap ne la conserve pas.</div>
-<div class="box ok"><b>Tu peux masquer ton adresse IP.</b> Active <b>Profil → Réglages → Masquer mon adresse IP</b>. Tes transferts, tes Liens Swap, tes appels et les salons vocaux passent alors uniquement par notre relais : ton correspondant ne voit plus ton adresse IP publique, seulement celle du relais. Les transferts sont un peu plus lents. Seul le relais voit ton adresse, le temps de la connexion, et ne la conserve pas. Si le relais est indisponible, rien n'est envoyé plutôt que de révéler ton adresse.</div>
+<div class="box ok"><b>Par défaut, ton adresse IP est masquée.</b> Le réglage <b>Profil → Réglages → Masquer mon adresse IP</b> est activé dès l'installation. Tes transferts, tes Liens Swap, tes appels et les salons vocaux passent alors uniquement par notre relais : ton correspondant ne voit que l'adresse du relais. Seul le relais voit ton adresse, le temps de la connexion, et ne la conserve pas. Si le relais est indisponible, rien n'est envoyé plutôt que de révéler ton adresse.</div>
+<div class="box"><b>Si tu désactives ce réglage</b>, les transferts sont plus rapides mais ton adresse IP devient visible par ton correspondant. Pour se connecter directement, les deux appareils échangent leur adresse IP, comme dans tout système pair-à-pair. La personne avec qui tu échanges un fichier, ou qui ouvre ton Lien Swap, peut donc la voir. Swap ne la conserve pas.</div>
+<h3>Swap Cloud</h3>
+<p>Swap Cloud est un espace de stockage personnel, facultatif. Les fichiers que tu y ranges sont conservés chez notre prestataire de stockage <b>Cloudflare</b>, dans un espace privé : <b>personne d'autre que toi ne peut les voir</b>, et nous ne les examinons pas. Nous gardons seulement les informations nécessaires au service : nom, taille et type de chaque fichier, dossier et date d'ajout.</p>
+<p>Quand tu partages un fichier, tu choisis la durée (de 1 heure à 30 jours) et, si tu veux, un nombre maximal de téléchargements. Le lien cesse de fonctionner à son expiration, quand tu le coupes ou quand tu supprimes le fichier. Toute personne qui possède le lien peut télécharger le fichier pendant sa durée de validité.</p>
 </section>
 
 <section id="appels"><h2><span class="n">4</span>Appels</h2>
@@ -112,6 +115,7 @@
 <li><b>Supabase</b> : comptes, messages, serveurs, photos et messages vocaux.</li>
 <li><b>Google Firebase</b> : envoi des notifications d'appels.</li>
 <li><b>Google</b> : connexion avec un compte Google, si tu choisis cette option ; aide à la connexion directe des navigateurs pour les Liens Swap.</li>
+<li><b>Cloudflare</b> : stockage des fichiers de Swap Cloud et de certains médias.</li>
 <li><b>Hetzner</b> (Allemagne) : notre relais pour les transferts et les appels quand la connexion directe est impossible.</li>
 <li><b>GitHub</b> : hébergement de ce site.</li>
 </ul>
@@ -124,6 +128,7 @@
 <section id="duree"><h2><span class="n">10</span>Durées de conservation</h2>
 <ul>
 <li><b>Compte, messages et serveurs</b> : tant que ton compte existe. Ils sont supprimés quand tu supprimes ton compte ; les messages déjà reçus peuvent rester visibles chez leurs destinataires.</li>
+<li><b>Fichiers Swap Cloud</b> : jusqu'à ce que tu les supprimes, ou jusqu'à la suppression de ton compte. Les liens de partage s'arrêtent à leur expiration ou quand tu les coupes.</li>
 <li><b>Jeton de notification</b> : jusqu'à ta déconnexion ou jusqu'à ce qu'il expire.</li>
 <li><b>Signalements et blocages</b> : le temps nécessaire à leur traitement et à la sécurité du service, et au plus tard jusqu'à la suppression du compte concerné, sauf procédure en cours.</li>
 </ul>

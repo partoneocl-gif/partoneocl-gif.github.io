@@ -61,7 +61,26 @@
 .final h2{font-size:clamp(26px,4.6vw,36px);margin:0 0 8px;letter-spacing:-.6px}
 .final p{color:var(--sub);margin:0}
 .final .ctas{justify-content:center}
-@media (max-width:760px){.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .ctas,.hero2 .meta{justify-content:center}.phone{margin-top:18px}.grid3,.flow{grid-template-columns:1fr}.privacy{grid-template-columns:1fr;text-align:center;justify-items:center}.checks{justify-content:center}.c1{left:-34px}.c2{right:-34px}.c3{left:-30px}}
+.cloud{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.cloud .lead{font-size:16.5px;margin:0 0 16px}
+.clist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+.clist li{display:flex;gap:10px;align-items:flex-start;color:#D6D9EE;font-size:15px;line-height:1.5}
+.clist svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:#E6D84A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cmock{padding:18px;border-radius:24px;background:rgba(10,11,20,.72);border:1px solid rgba(230,200,74,.35);box-shadow:0 30px 90px rgba(230,200,74,.10),0 20px 70px rgba(140,90,255,.16)}
+.chead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chead .ci{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#E6C84A 55%,#FF9F43)}
+.chead .ci svg{width:20px;height:20px;stroke:#1A1405;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chead b{font-size:15px;display:block;line-height:1.2}
+.chead small{font-size:12px;color:var(--sub)}
+.gauge{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.gauge i{display:block;height:100%;width:37%;border-radius:9px;background:linear-gradient(90deg,#FFE27A,#E6C84A,#FF9F43)}
+.cf{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-top:7px}
+.cf .t{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#07080F}
+.cf div{min-width:0;flex:1}
+.cf b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf small{font-size:11.5px;color:var(--sub)}
+.cf em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;color:#E6D84A;border:1px solid rgba(230,200,74,.4);flex:none}
+@media (max-width:760px){.cloud{grid-template-columns:1fr}.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .ctas,.hero2 .meta{justify-content:center}.phone{margin-top:18px}.grid3,.flow{grid-template-columns:1fr}.privacy{grid-template-columns:1fr;text-align:center;justify-items:center}.checks{justify-content:center}.c1{left:-34px}.c2{right:-34px}.c3{left:-30px}}
 @media (min-width:761px) and (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.prog i{animation:none}}
 </style>
@@ -117,12 +136,34 @@
 </div>
 <div class="box">Pas encore l'application ? Avec un <b>Lien Swap</b>, ton ami reçoit le fichier directement dans son navigateur.</div>
 
+<div class="kicker" id="cloud">Swap Cloud</div>
+<h2 class="h2">Ton espace de stockage, partout avec toi</h2>
+<div class="cloud">
+<div>
+<p class="lead">Garde tes vidéos de parties, captures, mods et sauvegardes dans ton espace personnel, retrouve-les sur n'importe quel téléphone et partage-les en un geste.</p>
+<ul class="clist">
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Tous les fichiers, ZIP compris, sans limite de taille par fichier</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Dossiers, fichiers récents et filtres</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Téléchargement repris après coupure, ZIP récupérables déjà décompressés</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Partage temporaire à un ami ou par lien, de 1 heure à 30 jours</span></li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Chaque partage se coupe à tout moment, et rien n'expire tant que tu ne supprimes pas</span></li>
+</ul>
+</div>
+<div class="cmock" aria-hidden="true">
+<div class="chead"><div class="ci"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div><div><b>Swap Cloud</b><small>18,4 Go sur 50 Go</small></div></div>
+<div class="gauge"><i></i></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">MP4</div><div><b>clutch_round_24.mp4</b><small>2,1 Go · Vidéos</small></div><em>Partagé 24 h</em></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#5DFFC0,#8C5AFF)">ZIP</div><div><b>origins_save.zip</b><small>3,8 Go · Sauvegardes</small></div></div>
+<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">APK</div><div><b>mod_menu_v4.apk</b><small>86 Mo · Mods</small></div></div>
+</div>
+</div>
+
 <div class="privacy">
 <div class="shield" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="sg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><path d="M32 5 10 13v15c0 14 9.4 25.5 22 31 12.6-5.5 22-17 22-31V13z" fill="url(#sg)" fill-opacity=".14" stroke="url(#sg)" stroke-width="3.2" stroke-linejoin="round"/><path d="m22 32 7 7 13-14" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div>
 <h2>Ta vie privée d'abord</h2>
-<p>Pas de publicité, pas de revente de données. Les fichiers envoyés de téléphone à téléphone ne passent pas par nos serveurs, et tes appels ne sont pas enregistrés. Tout est expliqué simplement dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
-<div class="checks"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Sans publicité</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>IP masquable</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Appels non enregistrés</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Compte supprimable</span></div>
+<p>Pas de publicité, pas de revente de données. Les fichiers envoyés de téléphone à téléphone ne passent pas par nos serveurs, ceux de ton Swap Cloud ne sont visibles que par toi, et tes appels ne sont pas enregistrés. Tout est expliqué simplement dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+<div class="checks"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Sans publicité</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>IP masquée par défaut</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Appels non enregistrés</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Compte supprimable</span></div>
 </div>
 </div>
 
