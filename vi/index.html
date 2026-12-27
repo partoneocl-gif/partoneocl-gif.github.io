@@ -1,217 +1,58 @@
 <!DOCTYPE html>
-
 <html lang="vi">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#07080F" name="theme-color"/>
-<title>Swap: ứng dụng nhắn tin cho game thủ, tệp không giới hạn</title>
-<meta content="Swap kết hợp trò chuyện riêng, máy chủ có kênh thoại, cuộc gọi, Cộng đồng game thủ và việc gửi tệp mọi dung lượng từ điện thoại sang điện thoại." name="description"/>
-<link href="../style.css" rel="stylesheet"/>
-<style>
-.hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:28px 0 6px}
-.hero2 h1{font-size:clamp(36px,6.4vw,58px);line-height:1.04;letter-spacing:-1.5px;margin:0 0 14px}
-.hero2 h1 span{background:linear-gradient(90deg,#5DFFC0,#9DB8FF,#B79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero2 .lead{font-size:18px;max-width:520px}
-.hero2 .ctas{justify-content:flex-start}
-.hero2 .meta{margin-top:20px}
-.phone{position:relative;justify-self:center;text-align:left;width:250px;height:500px;border-radius:40px;padding:10px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(93,255,192,.18),0 20px 80px rgba(140,90,255,.22)}
-.screen{height:100%;border-radius:31px;background:#090A12;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.screen:before{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at 100% 0,rgba(57,255,20,.16),transparent 70%),radial-gradient(260px 240px at 0 100%,rgba(140,90,255,.22),transparent 70%)}
-.sbar{position:relative;display:flex;align-items:center;gap:9px;padding:16px 14px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
-.av{width:30px;height:30px;border-radius:50%;flex:none}
-.sbar b{font-size:13.5px;display:block;line-height:1.2}
-.sbar small{font-size:11px;color:#5DFFC0}
-.msgs{position:relative;flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
-.b{max-width:78%;padding:8px 11px;border-radius:16px;font-size:12.5px;line-height:1.35;background:rgba(255,255,255,.07);color:#E8EAFF;border-bottom-left-radius:5px}
-.b.me{align-self:flex-end;background:linear-gradient(135deg,#39FF14,#5DFFC0 55%,#8C5AFF);color:#05140C;border-bottom-left-radius:16px;border-bottom-right-radius:5px;font-weight:600}
-.file{align-self:flex-end;width:78%;padding:10px 11px;border-radius:16px;border-bottom-right-radius:5px;background:rgba(93,255,192,.09);border:1px solid rgba(93,255,192,.3)}
-.file .n{font-size:11.5px;font-weight:700;color:#EEF0FF;display:flex;justify-content:space-between;gap:6px}
-.file .n em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.file .n span{flex:none}
-.file .n span{color:#A9AECB;font-weight:500}
-.prog{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
-.prog i{display:block;height:100%;width:72%;border-radius:9px;background:linear-gradient(90deg,#39FF14,#5DFFC0,#8C5AFF);animation:fill 3.4s ease-in-out infinite}
-@keyframes fill{0%{width:18%}70%,100%{width:100%}}
-.file small{display:block;font-size:10.5px;color:#5DFFC0;margin-top:5px}
-.compose{position:relative;margin:0 10px 12px;height:38px;border-radius:19px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.bk,.ac{width:18px;height:18px;flex:none;fill:none;stroke:#C9CDE6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ac{margin-left:auto;stroke:#5DFFC0}
-.sbar .av{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#2A0F14}
-.day{align-self:center;font-size:10.5px;color:#A9AECB;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);margin-bottom:4px}
-.b s{display:block;text-decoration:none;font-size:9.5px;opacity:.6;margin-top:2px;text-align:right;font-weight:500}
-.fi{display:flex;align-items:center;gap:8px}
-.ft{width:28px;height:28px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;color:#07080F;background:linear-gradient(135deg,#5DFFC0,#8C5AFF)}
-.n2{flex:1;min-width:0;line-height:1.25}.n2 em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#EEF0FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n2 span{font-size:10.5px;color:#A9AECB}
-.file small{display:flex;justify-content:space-between}
-.compose{display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 14px}
-.compose span{font-size:12px;color:#7E83A0}
-.compose i{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#39FF14,#5DFFC0 55%,#8C5AFF)}
-.compose i svg{width:15px;height:15px;fill:none;stroke:#05140C;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.srv{flex-direction:row}
-.rail{position:relative;width:50px;flex:none;padding:18px 0 10px;display:flex;flex-direction:column;align-items:center;gap:9px;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.06)}
-.r{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;color:#0A0B12;position:relative}
-.r.on:before{content:"";position:absolute;left:-8px;top:9px;width:3px;height:16px;border-radius:0 3px 3px 0;background:#5DFFC0}
-.r.add{background:rgba(255,255,255,.06);color:#5DFFC0;font-size:18px;font-weight:600;border:1px dashed rgba(93,255,192,.4)}
-.pane{position:relative;flex:1;min-width:0;padding:10px 9px;display:flex;flex-direction:column}
-.me{margin-top:auto;display:flex;align-items:center;gap:7px;padding:7px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
-.me i{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;color:#0A0B12;background:linear-gradient(135deg,#B79BFF,#6BB8FF)}
-.me div{flex:1;min-width:0;line-height:1.2}.me b{display:block;font-size:11px}.me small{font-size:9px;color:#5DFFC0}
-.me svg{width:14px;height:14px;flex:none;fill:none;stroke:#C9CDE6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ban{height:62px;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,rgba(57,255,20,.35),rgba(93,255,192,.22) 45%,rgba(140,90,255,.45));margin-bottom:8px}
-.ban b{font-size:13.5px;line-height:1.2}
-.ban small{font-size:9.5px;color:#E2E6FF;display:flex;align-items:center;gap:4px}
-.ban em{width:6px;height:6px;border-radius:50%;background:#39FF14}
-.cat{font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#7E83A0;margin:9px 4px 4px}
-.ch{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:9px;font-size:12px;color:#B4B9D6}
-.ch svg{width:14px;height:14px;flex:none;fill:none;stroke:#7E83A0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ch span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch.on{background:rgba(93,255,192,.12);color:#F1F3FF;font-weight:700}
-.ch.on svg{stroke:#5DFFC0}
-.ch u{text-decoration:none;font-size:9.5px;font-weight:800;color:#05140C;background:#5DFFC0;border-radius:999px;padding:1px 6px}
-.vm{display:flex;align-items:center;gap:6px;padding:3px 7px 3px 28px;font-size:11px;color:#D6D9EE}
-.vm i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:8.5px;font-weight:800;color:#0A0B12;box-shadow:0 0 0 2px #090A12,0 0 0 3.5px #39FF14}
-.chip{position:absolute;padding:7px 12px;border-radius:14px;font-size:12px;font-weight:700;background:rgba(10,11,20,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;display:flex;align-items:center;gap:7px}
-.chip svg{width:15px;height:15px}
-.c1{right:-50px;top:385px}.c2{right:-54px;top:150px}.c3{left:-44px;bottom:-16px}
-.ico{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF);margin-bottom:14px;box-shadow:0 10px 30px rgba(93,255,192,.18)}
-.ico svg{width:23px;height:23px;stroke:#05140C;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:46px 0 10px}
-.feat{transition:transform .2s,border-color .2s}
-.feat:hover{transform:translateY(-3px);border-color:rgba(93,255,192,.35)}
-.kicker{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;margin:56px 0 6px}
-.h2{font-size:clamp(26px,4.4vw,34px);letter-spacing:-.6px;margin:0 0 18px;line-height:1.15}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.step{padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
-.step .num{font-size:13px;font-weight:800;color:#05140C;background:var(--holo);width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.step h3{margin:0 0 4px;font-size:17px}
-.step p{margin:0;color:var(--sub);font-size:15px}
-.privacy{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:20px;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(57,255,20,.07),rgba(93,255,192,.05) 50%,rgba(140,90,255,.10));border:1px solid rgba(93,255,192,.22)}
-.shield{width:112px;height:112px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:rgba(7,8,15,.65);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 40px rgba(93,255,192,.10),0 20px 60px rgba(140,90,255,.25)}
-.shield svg{width:62px;height:62px}
-.privacy h2{margin:0 0 8px;font-size:26px;letter-spacing:-.4px}
-.privacy p{margin:0 0 14px;color:#D6D9EE}
-.checks{display:flex;flex-wrap:wrap;gap:8px}
-.checks span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(7,8,15,.55);border:1px solid var(--line);color:var(--fg)}
-.checks svg{width:14px;height:14px;stroke:#5DFFC0;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.final{text-align:center;margin:60px 0 0;padding:40px 24px;border-radius:28px;background:var(--glass);border:1px solid var(--line)}
-.final h2{font-size:clamp(26px,4.6vw,36px);margin:0 0 8px;letter-spacing:-.6px}
-.final p{color:var(--sub);margin:0}
-.final .ctas{justify-content:center}
-.cloud{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
-.cloud .lead{font-size:16.5px;margin:0 0 16px}
-.clist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
-.clist li{display:flex;gap:10px;align-items:flex-start;color:#D6D9EE;font-size:15px;line-height:1.5}
-.clist svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:#E6D84A;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.cmock{padding:18px;border-radius:24px;background:rgba(10,11,20,.72);border:1px solid rgba(230,200,74,.35);box-shadow:0 30px 90px rgba(230,200,74,.10),0 20px 70px rgba(140,90,255,.16)}
-.chead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.chead .ci{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#E6C84A 55%,#FF9F43)}
-.chead .ci svg{width:20px;height:20px;stroke:#1A1405;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.chead b{font-size:15px;display:block;line-height:1.2}
-.chead small{font-size:12px;color:var(--sub)}
-.gauge{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
-.gauge i{display:block;height:100%;width:37%;border-radius:9px;background:linear-gradient(90deg,#FFE27A,#E6C84A,#FF9F43)}
-.cf{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-top:7px}
-.cf .t{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#07080F}
-.cf div{min-width:0;flex:1}
-.cf b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cf small{font-size:11.5px;color:var(--sub)}
-.cf em{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;color:#E6D84A;border:1px solid rgba(230,200,74,.4);flex:none}
-@media (max-width:760px){.cloud{grid-template-columns:1fr}.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .ctas,.hero2 .meta{justify-content:center}.phone{margin-top:18px}.grid3,.flow{grid-template-columns:1fr}.privacy{grid-template-columns:1fr;text-align:center;justify-items:center}.checks{justify-content:center}.c1{right:-34px;left:auto;top:385px}.c2{right:-34px}.c3{left:-30px;bottom:-18px}}
-@media (min-width:761px) and (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.prog i{animation:none}}
-</style>
-<link href="https://partoneocl-gif.github.io/" hreflang="fr" rel="alternate"/><link href="https://partoneocl-gif.github.io/en/" hreflang="en" rel="alternate"/><link href="https://partoneocl-gif.github.io/es/" hreflang="es" rel="alternate"/><link href="https://partoneocl-gif.github.io/es-419/" hreflang="es-419" rel="alternate"/><link href="https://partoneocl-gif.github.io/pt-br/" hreflang="pt-BR" rel="alternate"/><link href="https://partoneocl-gif.github.io/de/" hreflang="de" rel="alternate"/><link href="https://partoneocl-gif.github.io/it/" hreflang="it" rel="alternate"/><link href="https://partoneocl-gif.github.io/pl/" hreflang="pl" rel="alternate"/><link href="https://partoneocl-gif.github.io/ru/" hreflang="ru" rel="alternate"/><link href="https://partoneocl-gif.github.io/tr/" hreflang="tr" rel="alternate"/><link href="https://partoneocl-gif.github.io/ar/" hreflang="ar" rel="alternate"/><link href="https://partoneocl-gif.github.io/ja/" hreflang="ja" rel="alternate"/><link href="https://partoneocl-gif.github.io/ko/" hreflang="ko" rel="alternate"/><link href="https://partoneocl-gif.github.io/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://partoneocl-gif.github.io/id/" hreflang="id" rel="alternate"/><link href="https://partoneocl-gif.github.io/vi/" hreflang="vi" rel="alternate"/><link href="https://partoneocl-gif.github.io/th/" hreflang="th" rel="alternate"/><link href="https://partoneocl-gif.github.io/" hreflang="x-default" rel="alternate"/></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>Swap</title>
+<meta content="Swap sắp có mặt trên Android." name="description"/>
+<link href="https://partoneocl-gif.github.io/" hreflang="fr" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/en/" hreflang="en" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/es/" hreflang="es" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/es-419/" hreflang="es-419" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/pt-br/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/de/" hreflang="de" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/it/" hreflang="it" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/pl/" hreflang="pl" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/ru/" hreflang="ru" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/tr/" hreflang="tr" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/ar/" hreflang="ar" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/ja/" hreflang="ja" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/ko/" hreflang="ko" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/id/" hreflang="id" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/vi/" hreflang="vi" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/th/" hreflang="th" rel="alternate"/>
+<link href="https://partoneocl-gif.github.io/" hreflang="x-default" rel="alternate"/>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:#07080F;color:#EEF0FF;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:-20%;z-index:-1;background:radial-gradient(45vmax 45vmax at 85% 10%,rgba(57,255,20,.17),transparent 62%),radial-gradient(55vmax 55vmax at 10% 90%,rgba(140,90,255,.24),transparent 62%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,3%,0) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 22px 24px}
+.logo{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 50px rgba(93,255,192,.22)}
+.word{margin:16px 0 0;font-size:26px;font-weight:800;letter-spacing:-.5px}
+h1{margin:30px 0 0;font-size:clamp(36px,9vw,64px);line-height:1.08;letter-spacing:-1.2px;font-weight:800}
+h1 span{background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:16px 0 0;color:#A9AECB;font-size:17px;max-width:460px}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 22px;border-radius:999px;border:1px solid rgba(93,255,192,.38);color:#5DFFC0;font-weight:700;font-size:15px}
+.soon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.mail{display:inline-flex;margin-top:16px;padding:11px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.13);color:#EEF0FF;text-decoration:none;font-size:15px}
+.mail:hover{border-color:rgba(255,255,255,.3)}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:22px;font-size:13px;color:#7E83A0}
+footer a{color:#7E83A0;text-decoration:none}footer a:hover{color:#EEF0FF}</style>
+</head>
 <body>
-<header class="top"><div class="in">
-<a aria-label="Trang chủ Swap" class="logo" href="index.html">
-<svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg>
-<span class="word">Swap</span></a>
-<nav><a class="pill" href="conditions.html">Điều khoản</a><a class="pill" href="confidentialite.html">Quyền riêng tư</a><label class="lang"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9"></path></svg><span>VI</span><select aria-label="Ngôn ngữ" onchange="try{localStorage.setItem('swapLang',this.value)}catch(e){};location.href=this.value+''"><option value="/">Français</option><option value="/en/">English</option><option value="/es/">Español</option><option value="/es-419/">Español (Latinoamérica)</option><option value="/pt-br/">Português (Brasil)</option><option value="/de/">Deutsch</option><option value="/it/">Italiano</option><option value="/pl/">Polski</option><option value="/ru/">Русский</option><option value="/tr/">Türkçe</option><option value="/ar/">العربية</option><option value="/ja/">日本語</option><option value="/ko/">한국어</option><option value="/zh/">中文</option><option value="/id/">Bahasa Indonesia</option><option selected="" value="/vi/">Tiếng Việt</option><option value="/th/">ไทย</option></select></label></nav>
-</div></header>
+<div class="bg"></div>
 <main>
-<div class="hero2">
-<div>
-<h1>Trò chuyện, chơi game, <span>chia sẻ không giới hạn.</span></h1>
-<p class="lead">Ứng dụng nhắn tin Android dành cho game thủ: trò chuyện riêng, máy chủ có kênh thoại, Cộng đồng để chia sẻ trận đấu, và tệp nặng nhiều GB gửi thẳng từ điện thoại này sang điện thoại khác.</p>
-<div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Nhận ứng dụng</a><a class="cta ghost" href="#fonctions">Khám phá</a></div>
-<div class="meta"><span class="tag">Android</span><span class="tag">Miễn phí</span><span class="tag">Không quảng cáo</span><span class="tag">16 ngôn ngữ</span><span class="tag">Từ 15 tuổi</span></div>
-</div>
-<div aria-hidden="true" class="phone">
-<div class="screen srv">
-<div class="rail"><i class="r on" style="background:linear-gradient(135deg,#39FF14,#5DFFC0 50%,#8C5AFF)">V</i><i class="r" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">N</i><i class="r" style="background:linear-gradient(135deg,#6BB8FF,#8C5AFF)">A</i><i class="r" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">R</i><i class="r add">+</i></div>
-<div class="pane">
-<div class="ban"><b>Đội Canh Gác</b><small><em></em>86 trực tuyến · 1.248 thành viên</small></div>
-<div class="cat">Kênh văn bản</div>
-<div class="ch on"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>chung</span><u>3</u></div>
-<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>thông-báo</span></div>
-<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>ảnh-chụp</span></div>
-<div class="ch"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg><span>tuyển-thành-viên</span></div>
-<div class="cat">Kênh thoại</div>
-<div class="ch"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Squad</span></div>
-<div class="vm"><i style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">L</i><span>Lucas</span></div>
-<div class="vm"><i style="background:linear-gradient(135deg,#6BB8FF,#8C5AFF)">M</i><span>Mia</span></div>
-<div class="vm"><i style="background:linear-gradient(135deg,#5DFFC0,#39FF14)">S</i><span>Sam</span></div>
-<div class="ch"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Chung kết</span></div>
-<div class="me"><i>N</i><div><b>Nolan</b><small>Đang thoại · Squad</small></div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
-</div>
-</div>
-<div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="#5DFFC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Kênh thoại</div>
-<div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="#B79BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5-2.5 8-6 8-11V5l-8-3-8 3v6c0 5 3 8.5 8 11z"/></svg>Vai trò</div>
-<div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Mời bằng liên kết</div>
-</div>
-</div>
-<div class="grid3" id="fonctions">
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div><h3>Trò chuyện riêng</h3><p>Tin nhắn thời gian thực, biểu cảm, trả lời, tin nhắn thoại, cùng ảnh và video hiển thị ngay.</p></div>
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg></div><h3>Máy chủ và kênh</h3><p>Tạo máy chủ của bạn, mời bằng liên kết hoặc mã QR, sắp xếp kênh văn bản và kênh thoại, vai trò và kiểm duyệt.</p></div>
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Cuộc gọi thoại</h3><p>Gọi bạn bè chỉ với một chạm, hoặc gặp đội của bạn trong kênh thoại của máy chủ.</p></div>
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 15c-2.8 0-4-1.5-4-3s1.2-3 4-3c4 0 6 6 10 6 2.8 0 4-1.5 4-3s-1.2-3-4-3c-4 0-6 6-10 6z"/></svg></div><h3>Tệp không giới hạn</h3><p>Bản lưu game, video, tệp nặng nhiều GB: đi từ điện thoại sang điện thoại mà không qua máy chủ của chúng tôi.</p></div>
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.7 1.2 2.8 2.5 3C11 9 11 6 12 3z"/></svg></div><h3>Cộng đồng</h3><p>Chia sẻ mẹo, ảnh chụp màn hình và câu hỏi, tìm người chơi cùng và lọc theo game.</p></div>
-<div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 21 9.7C21 6 17 3 12 3z"/><path d="M7.5 11.5h.01M9.5 7.5h.01M14.5 7.5h.01"/></svg></div><h3>Theo phong cách của bạn</h3><p>Giao diện ánh kim, biểu ngữ video, nhạc nền, biểu tượng cảm xúc của máy chủ… và vài bí mật chờ bạn khám phá.</p></div>
-</div>
-<div class="kicker">Truyền tệp</div>
-<h2 class="h2">Hành trình của một tệp</h2>
-<div class="flow">
-<div class="step"><div class="num">1</div><h3>Bạn chọn một tệp</h3><p>Từ cuộc trò chuyện, máy chủ hoặc tab Truyền tệp.</p></div>
-<div class="step"><div class="num">2</div><h3>Kết nối trực tiếp</h3><p>Hai điện thoại kết nối với nhau qua kết nối được mã hóa.</p></div>
-<div class="step"><div class="num">3</div><h3>Đến nơi với tốc độ tối đa</h3><p>Không giới hạn dung lượng, tự tiếp tục nếu mất kết nối.</p></div>
-</div>
-<div class="box">Chưa có ứng dụng? Với một <b>Liên kết Swap</b>, bạn của bạn nhận tệp ngay trên trình duyệt.</div>
-<div class="kicker" id="cloud">Swap Cloud</div>
-<h2 class="h2">Không gian lưu trữ của bạn, luôn bên bạn</h2>
-<div class="cloud">
-<div>
-<p class="lead">Lưu video trận đấu, ảnh chụp màn hình và bản lưu game trong không gian riêng, lấy lại trên bất kỳ điện thoại nào và chia sẻ chỉ với một chạm.</p>
-<ul class="clist">
-<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Mọi loại tệp, kể cả ZIP, không giới hạn dung lượng mỗi tệp</span></li>
-<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Thư mục, tệp gần đây và bộ lọc</span></li>
-<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Tải xuống tiếp tục sau khi bị ngắt, tệp ZIP có thể nhận ở dạng đã giải nén</span></li>
-<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Chia sẻ tạm thời với bạn bè hoặc qua liên kết, từ 1 giờ đến 30 ngày</span></li>
-<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Mỗi lượt chia sẻ đều có thể tắt bất cứ lúc nào, và không có gì hết hạn khi bạn chưa xóa</span></li>
-</ul>
-</div>
-<div aria-hidden="true" class="cmock">
-<div class="chead"><div class="ci"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg></div><div><b>Swap Cloud</b><small>18,4 GB / 50 GB</small></div></div>
-<div class="gauge"><i></i></div>
-<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FF6B9D,#FFB86B)">MP4</div><div><b>clutch_round_24.mp4</b><small>2,1 GB · Video</small></div><em>Đã chia sẻ 24 giờ</em></div>
-<div class="cf"><div class="t" style="background:linear-gradient(135deg,#5DFFC0,#8C5AFF)">ZIP</div><div><b>origins_save.zip</b><small>3,8 GB · Bản lưu</small></div></div>
-<div class="cf"><div class="t" style="background:linear-gradient(135deg,#FFE27A,#FF9F43)">PNG</div><div><b>screenshot_win.png</b><small>4,2 MB · Ảnh chụp</small></div></div>
-</div>
-</div>
-<div class="privacy">
-<div aria-hidden="true" class="shield"><svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="sg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><path d="M32 5 10 13v15c0 14 9.4 25.5 22 31 12.6-5.5 22-17 22-31V13z" fill="url(#sg)" fill-opacity=".14" stroke="url(#sg)" stroke-width="3.2" stroke-linejoin="round"/><path d="m22 32 7 7 13-14" stroke="url(#sg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div>
-<h2>Quyền riêng tư của bạn là trên hết</h2>
-<p>Không quảng cáo, không bán dữ liệu. Tệp gửi từ điện thoại sang điện thoại không đi qua máy chủ của chúng tôi, tệp trong Swap Cloud chỉ bạn mới thấy, và cuộc gọi của bạn không bị ghi âm. Mọi thứ được giải thích đơn giản trong <a href="confidentialite.html">chính sách quyền riêng tư</a>.</p>
-<div class="checks"><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Không quảng cáo</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Ẩn IP theo mặc định</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Không ghi âm cuộc gọi</span><span><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Có thể xóa tài khoản</span></div>
-</div>
-</div>
-<div class="final">
-<h2>Sẵn sàng tham gia Swap?</h2>
-<p>Ứng dụng sắp có trên Google Play. Hãy viết cho chúng tôi để trở thành một trong những người thử nghiệm đầu tiên.</p>
-<div class="ctas"><a class="cta" href="mailto:partoneo.cl@gmail.com?subject=Je%20veux%20tester%20Swap">Nhận ứng dụng</a></div>
-</div>
-<footer><span class="symbols">○△✕□</span> <span class="sp"></span> <a href="index.html">Trang chủ Swap</a> <a href="conditions.html">Điều khoản sử dụng</a> <a href="confidentialite.html">Chính sách quyền riêng tư</a> <span>© 2026 Swap · Partoneo</span></footer>
+<svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg>
+<p class="word">Swap</p>
+<h1>Điều gì đó<br>sắp đến<span>.</span></h1>
+<p class="lead">Ứng dụng nhắn tin Android dành cho game thủ.</p>
+<div class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5zM4 3.5l11.5 6.6L13 12.5M4 20.5l11.5-6.6L13 11.5M15.5 10.1l3.9 2.2c.8.4.8 1 0 1.4l-3.9 2.2"/></svg>Sắp có trên Google Play</div>
+<a class="mail" href="mailto:partoneo.cl@gmail.com">Liên hệ</a>
 </main>
+<footer><a href="conditions.html">Điều khoản sử dụng</a> <a href="confidentialite.html">Chính sách quyền riêng tư</a> <span>© 2026 Swap</span></footer>
 </body>
 </html>
