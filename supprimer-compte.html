@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#07080F" name="theme-color"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://hgetvxjfougiwfrhvfws.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Swap : supprimer mon compte</title>
+<meta content="Comment supprimer ton compte Swap et toutes tes données, depuis l'application ou depuis ce site." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="https://swapchat.app/supprimer-compte.html" hreflang="fr" rel="alternate"/>
+<link href="https://swapchat.app/en/supprimer-compte.html" hreflang="en" rel="alternate"/>
+<link href="https://swapchat.app/en/supprimer-compte.html" hreflang="x-default" rel="alternate"/>
+<style>
+.box{margin:22px 0;padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.box h2{margin:0 0 12px;font-size:20px}
+.steps{margin:0;padding-left:22px;color:#D6D9EE}
+.steps li{margin:6px 0}
+.steps b{color:var(--fg)}
+.f{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.f label{font-size:14px;color:var(--sub)}
+.f input[type=email],.f input[type=text]{width:100%;font:inherit;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+.f input:focus{border-color:var(--mint)}
+.chk{display:flex;gap:10px;align-items:flex-start;color:#D6D9EE;font-size:15px}
+.chk input{margin-top:5px;accent-color:#FF6B6B;width:18px;height:18px;flex:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:var(--holo);color:#000}
+.btn.red{background:#FF5A6E;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{min-height:1.4em;font-size:15px;margin:0}
+.msg.err{color:#FF8A8A}
+.msg.ok{color:var(--mint)}
+.hide{display:none}
+.kept{color:var(--sub);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a aria-label="Accueil Swap" class="logo" href="index.html">
+<svg width="34" height="34" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#39FF14"/><stop offset=".5" stop-color="#5DFFC0"/><stop offset="1" stop-color="#8C5AFF"/></linearGradient></defs><rect width="108" height="108" fill="url(#g)"/><g transform="translate(54 54) scale(1.05) translate(-51 -52)"><path d="M24,24 H86 L78,66 H46 L28,80 L31,66 H16 Z" fill="#07080F"/><path d="M32,34.75 H56 V29 L68,38 L56,47 V41.25 H32 Z M66,49.75 H42 V44 L30,53 L42,62 V56.25 H66 Z" fill="url(#g)"/></g></svg>
+<span class="word">Swap</span></a>
+<nav><a class="pill" href="conditions.html">Conditions</a><a class="pill" href="confidentialite.html">Confidentialité</a><a class="pill" href="en/supprimer-compte.html" lang="en">EN</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<h1>Supprimer mon <span>compte</span></h1>
+<p class="lead">Tu peux supprimer ton compte Swap et tes données à tout moment, depuis l'application ou directement ici.</p>
+</div>
+
+<div class="box">
+<h2>Depuis l'application</h2>
+<ol class="steps">
+<li>Ouvre <b>Swap</b> et va dans l'onglet <b>Profil</b>.</li>
+<li>Touche <b>Supprimer mon compte</b>.</li>
+<li>Confirme. C'est immédiat.</li>
+</ol>
+</div>
+
+<div class="box">
+<h2>Depuis ce site</h2>
+<div class="f" id="s1">
+<label for="email">L'adresse e-mail de ton compte Swap</label>
+<input id="email" type="email" autocomplete="email" placeholder="toi@exemple.com"/>
+<button class="btn" id="send" type="button">Recevoir un code</button>
+</div>
+<div class="f hide" id="s2">
+<label for="code">Le code reçu par e-mail</label>
+<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456"/>
+<label class="chk"><input id="sure" type="checkbox"/><span>Je comprends que mon compte, mes messages, mes serveurs et mes fichiers Swap Cloud seront supprimés définitivement.</span></label>
+<button class="btn red" id="del" type="button" disabled>Supprimer définitivement</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</div>
+
+<div class="box">
+<h2>Ce qui est supprimé</h2>
+<ul class="steps">
+<li>Ton <b>compte</b> et ton <b>profil</b> (pseudo, photo, bannière, badges).</li>
+<li>Tes <b>messages</b>, tes <b>discussions chiffrées</b> et tes <b>serveurs</b>.</li>
+<li>Tes fichiers <b>Swap Cloud</b> et tes <b>liens de partage</b>.</li>
+<li>Ton <b>abonnement Swap+</b> n'est plus lié à Swap. Pense à l'annuler dans Google Play pour ne plus être prélevé.</li>
+</ul>
+<p class="kept">Les messages que tu as envoyés peuvent rester visibles chez les personnes qui les ont déjà reçus. Nous pouvons garder certaines informations le temps nécessaire pour respecter la loi ou traiter un signalement en cours. Une question ? Écris à <a href="mailto:partoneo.cl@gmail.com">partoneo.cl@gmail.com</a>.</p>
+</div>
+
+<footer>
+<span class="symbols">○△✕□</span>
+<span class="sp"></span>
+<a href="index.html">Accueil Swap</a>
+<a href="conditions.html">Conditions d'utilisation</a>
+<a href="confidentialite.html">Politique de confidentialité</a>
+<span>© 2026 Swap · Partoneo</span>
+</footer>
+</main>
+<script>
+(function(){
+var U="https://hgetvxjfougiwfrhvfws.supabase.co",K="sb_publishable_l-A_Mu8IFaXVItNYHSeVkw_dSesRZ9O";
+var T={sending:"Envoi du code…",sent:"Code envoyé. Regarde ta boîte mail (et les spams).",bad:"Entre une adresse e-mail valide.",nouser:"Impossible d'envoyer le code. Vérifie l'adresse, ou réessaie dans une minute.",code:"Entre le code reçu par e-mail.",wrong:"Code incorrect ou expiré.",deleting:"Suppression…",done:"Ton compte Swap a été supprimé.",fail:"La suppression a échoué. Réessaie, ou écris-nous."};
+var $=function(i){return document.getElementById(i)},m=$("msg"),tok=null;
+function say(t,c){m.textContent=t;m.className="msg"+(c?" "+c:"")}
+$("sure").addEventListener("change",function(){$("del").disabled=!this.checked});
+$("send").addEventListener("click",function(){
+var e=$("email").value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say(T.bad,"err");return}
+this.disabled=true;say(T.sending);
+fetch(U+"/auth/v1/otp",{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({email:e,create_user:false})})
+.then(function(r){if(!r.ok)throw 0;$("s1").classList.add("hide");$("s2").classList.remove("hide");say(T.sent,"ok");$("code").focus()})
+.catch(function(){say(T.nouser,"err")}).finally(function(){$("send").disabled=false});
+});
+$("del").addEventListener("click",function(){
+var e=$("email").value.trim(),c=$("code").value.replace(/\D/g,"");
+if(c.length<6){say(T.code,"err");return}
+var b=this;b.disabled=true;say(T.deleting);
+var go=tok?Promise.resolve(tok):fetch(U+"/auth/v1/verify",{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({type:"email",email:e,token:c})})
+.then(function(r){if(!r.ok)throw "code";return r.json()}).then(function(j){tok=j.access_token;if(!tok)throw "code";return tok});
+go.then(function(t){return fetch(U+"/rest/v1/rpc/delete_my_account",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:"{}"})})
+.then(function(r){if(!r.ok)throw "fail";$("s2").classList.add("hide");say(T.done,"ok")})
+.catch(function(x){say(x==="code"?T.wrong:T.fail,"err");b.disabled=!$("sure").checked});
+});
+})();
+</script>
+</body>
+</html>
